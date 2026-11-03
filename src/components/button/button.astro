@@ -1,0 +1,13 @@
+---
+import styles from "button.module.scss"
+
+interface Props {
+	text: string;
+}
+
+const {text} = Astro.props;
+---
+
+<button class=`${styles.button}`>
+    {text}
+</button>

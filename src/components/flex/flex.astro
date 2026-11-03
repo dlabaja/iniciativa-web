@@ -1,0 +1,12 @@
+---
+import styles from "flex.module.scss"
+import {IFlexProps} from "./flex.ts";
+
+interface Props extends IFlexProps {}
+
+const {isRow} = Astro.props;
+---
+
+<div class:list={[styles.flex, isRow && styles.row]}>
+    <slot/>
+</div>
