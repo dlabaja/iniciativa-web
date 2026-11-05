@@ -2,11 +2,16 @@
 import Text from "../../components/text/text.astro";
 import Link from "../../components/link/link.astro";
 import {FontSize} from "../../enums/text.ts";
+import FlexItem from "../../components/flex/flex-item.astro";
+import styles from "./footer.module.scss";
+import {AlignItems} from "../../enums/flex.ts";
 ---
 
-<footer>
-    <Text fontSize={FontSize.SBASE_12}>
-        Vyrobil
-        <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> v roce 2026
-    </Text>
+<footer class={styles.footer}>
+    <FlexItem alignItems={AlignItems.CENTER} fullWidth>
+        <Text fontSize={FontSize.SBASE_12}>
+            Vyrobil
+            <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> v roce 2026
+        </Text>
+    </FlexItem>
 </footer>

@@ -1,17 +1,17 @@
 ---
 import styles from "./flex.module.scss"
-import {IFlexProps} from "./flex.ts";
-import {px} from "../../utils/style.ts";
+import {IFlexLayoutProps} from "./flex.ts";
 import {AlignItems, FlexGap, JustifyContent} from "../../enums/flex.ts";
 
-interface Props extends IFlexProps {
+interface Props extends IFlexLayoutProps {
     isRow: boolean
 }
 
 const {
-    isRow, gap, mobileGap, alignItems, mobileAlignItems,
-    justifyContent, mobileJustifyContent,
-    wrap, grow, responsive
+    isRow, gap, mobileGap,
+    alignItems = AlignItems.FLEX_START, mobileAlignItems,
+    justifyContent = JustifyContent.CENTER, mobileJustifyContent,
+    wrap, grow, responsive, fullWidth, style
 } = Astro.props;
 
 const getGap = (val: FlexGap, isMobile: boolean): string => {
@@ -83,7 +83,9 @@ const getJustifyContent = (val: JustifyContent, isMobile: boolean): string => {
     mobileJustifyContent && getJustifyContent(mobileJustifyContent, true),
     wrap && styles.wrap,
     grow && styles.grow,
-    responsive && styles.responsive
-]}>
+    responsive && styles.responsive,
+    fullWidth && styles.fullWidth
+]}
+     style={style}>
     <slot/>
 </div>

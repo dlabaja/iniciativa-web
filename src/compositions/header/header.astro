@@ -3,9 +3,10 @@ import FlexRow from "../../components/flex/flex-row.astro";
 import {Route} from "../../router/route.ts";
 import HeaderLink from "./header-link.astro";
 import {FlexGap} from "../../enums/flex.ts";
+import styles from "./header.module.scss";
 ---
 
-<header>
+<header class={styles.header}>
     <nav>
         <FlexRow gap={FlexGap.LARGE_32} mobileGap={FlexGap.TINY_8} responsive>
             <HeaderLink route={Route.Home} text="Domů"/>

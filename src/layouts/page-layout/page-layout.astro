@@ -2,6 +2,7 @@
 import Header from '../../compositions/header/header.astro';
 import Footer from "../../compositions/footer/footer.astro";
 import styles from "./page-layout.module.scss"
+import Content from '../../compositions/content/content.astro';
 
 interface Props {
     title?: string
@@ -22,7 +23,9 @@ const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
 </head>
 <body class={styles.body}>
 <Header/>
-<slot/>
+<Content>
+    <slot/>
+</Content>
 <Footer/>
 </body>
 </html>

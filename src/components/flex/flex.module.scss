@@ -54,6 +54,7 @@ $gap-values: (
 .flex {
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 
   @include gap-classes();
   @include align-classes();
@@ -62,6 +63,10 @@ $gap-values: (
 
 .row {
   flex-direction: row;
+}
+
+.fullWidth {
+  width: 100%;
 }
 
 .wrap {

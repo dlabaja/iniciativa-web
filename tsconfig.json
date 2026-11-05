@@ -4,6 +4,8 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "verbatimModuleSyntax": false,
-    "noImplicitReturns": true
+    "noImplicitReturns": true,
+    "skipLibCheck": true,
+    "strict": true
   }
 }
