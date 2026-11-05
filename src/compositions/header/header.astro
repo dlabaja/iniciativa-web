@@ -7,9 +7,9 @@ import {FlexGap} from "../../enums/flex.ts";
 
 <header>
     <nav>
-        <FlexRow gap={FlexGap.LARGE_32}>
+        <FlexRow gap={FlexGap.LARGE_32} mobileGap={FlexGap.TINY_8} responsive>
             <HeaderLink route={Route.Home} text="Domů"/>
-            <HeaderLink route={Route.News} text="Novinky"/>
+            <HeaderLink route={Route.Announcements} text="Novinky"/>
             <HeaderLink route={Route.Calendar} text="Kalendář"/>
             <HeaderLink route={Route.Contact} text="Kontakt"/>
         </FlexRow>

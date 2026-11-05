@@ -9,3 +9,18 @@ export enum FlexGap {
     BIG_56 = 56,
     EXTRA_BIG_64 = 64,
 }
+
+export enum AlignItems {
+    CENTER = "center",
+    FLEX_START = "flex-start",
+    FLEX_END = "flex-end",
+}
+
+export enum JustifyContent {
+    CENTER = "center",
+    FLEX_START = "flex-start",
+    FLEX_END = "flex-end",
+    SPACE_AROUND = "space-around",
+    SPACE_BETWEEN = "space-between",
+    STRETCH = "stretch"
+}

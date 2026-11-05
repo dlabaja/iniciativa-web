@@ -2,4 +2,17 @@
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+    vite: {
+        css: {
+            preprocessorOptions: {
+                scss: {
+                    // scss @use root
+                    loadPaths: ['./src/styles'],
+                    // prepend před všechny scss
+                    additionalData: `@use "vars" as *;`,
+                },
+            },
+        },
+    },
+});
