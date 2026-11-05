@@ -15,3 +15,9 @@ export enum FontWeight {
     MEDIUM = 500,
     SEMIBOLD = 600
 }
+
+export enum TextAlign {
+    START = "start",
+    CENTER = "center",
+    END = "end"
+}

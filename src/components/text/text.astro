@@ -1,13 +1,14 @@
 ---
-import {FontWeight, FontSize} from "../../enums/text.ts";
+import {FontWeight, FontSize, TextAlign} from "../../enums/text.ts";
 import styles from "./text.module.scss"
 
 export interface Props {
     fontSize: FontSize
     fontWeight?: FontWeight
+    textAlign?: TextAlign
 }
 
-const {fontWeight, fontSize} = Astro.props;
+const {fontWeight, fontSize, textAlign} = Astro.props;
 
 const getFontSize = (fontSize: FontSize) => {
     switch (fontSize) {
@@ -35,8 +36,11 @@ const getFontSize = (fontSize: FontSize) => {
 
 <p class:list={[
     styles.text,
-    getFontSize(fontSize),
+    getFontSize(fontSize)
 ]}
-style={{fontWeight: fontWeight}}>
+   style={{
+       fontWeight: fontWeight,
+       textAlign: textAlign
+   }}>
     <slot/>
 </p>

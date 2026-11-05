@@ -4,15 +4,15 @@ import FlexRow from "../../components/flex/flex-row.astro";
 import FlexColumn from "../../components/flex/flex-column.astro";
 import {FlexGap} from "../../enums/flex.ts";
 import {FontSize, FontWeight} from "../../enums/text.ts";
-import {Post} from "../../data/post.ts";
+import {CollectionEntry, render} from "astro:content";
 
 interface Props {
-    post: Post
+    post: CollectionEntry<"posts">
 }
 
 const {post} = Astro.props;
-const {title, author, date, content} = post;
-const Content = content;
+const {title, author, date} = post.data;
+const {Content} = await render(post);
 ---
 
 <article>
