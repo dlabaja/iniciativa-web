@@ -1,0 +1,11 @@
+@import "./../../../src/styles/text";
+@import "./../../../src/styles/colors";
+
+.body {
+  font-family: "Georgia", serif;
+  font-size: 1rem;
+  line-height: $lineHeightBase;
+  font-weight: $fontWeightRegular;
+  color: $default;
+  background: $white;
+}

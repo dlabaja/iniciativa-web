@@ -1,0 +1,14 @@
+---
+import {Route} from "../../router/route.ts";
+import styles from "./link.module.scss"
+
+interface Props {
+	route: Route | string
+}
+
+const {route} = Astro.props;
+---
+
+<a href={route} class={styles.link}>
+    <slot/>
+</a>

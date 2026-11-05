@@ -1,5 +1,41 @@
-@import "src/styles/text";
+@import "./../../../src/styles/text";
 
 .text {
   
+}
+
+.font-size-xxl {
+  font-size: $fontSizeXXL;
+}
+
+.font-size-xl {
+  font-size: $fontSizeXL;
+}
+
+.font-size-l {
+  font-size: $fontSizeL;
+}
+
+.font-size-ml {
+  font-size: $fontSizeML;
+}
+
+.font-size-m {
+  font-size: $fontSizeM;
+}
+
+.font-size-s {
+  font-size: $fontSizeS;
+}
+
+.font-size-xs {
+  font-size: $fontSizeXS;
+}
+
+.font-size-base {
+  font-size: $fontSizeBASE;
+}
+
+.font-size-sbase {
+  font-size: $fontSizeSBASE;
 }

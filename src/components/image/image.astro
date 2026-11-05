@@ -1,0 +1,18 @@
+---
+import {Image as ImageAstro} from 'astro:assets';
+
+interface Props {
+    image: ImageMetadata
+    alt: string
+    width?: number
+    height?: number
+}
+
+const {image, alt, width, height} = Astro.props;
+---
+
+<ImageAstro src={image}
+            alt={alt}
+            width={width}
+            height={height}
+/>

@@ -1,3 +1,5 @@
+import {FlexGap} from "../../enums/flex.ts";
+
 export interface IFlexProps {
-    isRow: boolean
+    gap: FlexGap
 }

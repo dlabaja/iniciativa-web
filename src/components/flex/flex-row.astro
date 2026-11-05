@@ -1,0 +1,13 @@
+---
+import Flex from "./flex.astro";
+import {IFlexProps} from "./flex.ts";
+
+interface Props extends IFlexProps {
+}
+
+const props = Astro.props;
+---
+
+<Flex {...props} isRow={true}>
+    <slot/>
+</Flex>

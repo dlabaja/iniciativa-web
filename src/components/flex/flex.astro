@@ -1,12 +1,16 @@
 ---
-import styles from "flex.module.scss"
+import styles from "./flex.module.scss"
 import {IFlexProps} from "./flex.ts";
+import {px} from "../../utils/style.ts";
 
-interface Props extends IFlexProps {}
+interface Props extends IFlexProps {
+    isRow: boolean
+}
 
-const {isRow} = Astro.props;
+const {isRow, gap} = Astro.props;
 ---
 
-<div class:list={[styles.flex, isRow && styles.row]}>
+<div class:list={[styles.flex, isRow && styles.row]}
+    style={{gap: px(gap)}}>
     <slot/>
 </div>
