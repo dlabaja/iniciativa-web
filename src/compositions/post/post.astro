@@ -1,0 +1,29 @@
+---
+import Text from "../../components/text/text.astro";
+import FlexRow from "../../components/flex/flex-row.astro";
+import FlexColumn from "../../components/flex/flex-column.astro";
+import {FlexGap} from "../../enums/flex.ts";
+import {FontSize, FontWeight} from "../../enums/text.ts";
+import {Post} from "../../data/post.ts";
+
+interface Props {
+    post: Post
+}
+
+const {post} = Astro.props;
+const {title, author, date, content} = post;
+const Content = content;
+---
+
+<article>
+    <FlexRow gap={FlexGap.TINY_8}>
+        <FlexColumn gap={FlexGap.TINY_8}>
+            <Text fontSize={FontSize.L_32} fontWeight={FontWeight.SEMIBOLD}>
+                {title}
+            </Text>
+            <Text fontSize={FontSize.BASE_14}>
+                <Content/>
+            </Text>
+        </FlexColumn>
+    </FlexRow>
+</article>

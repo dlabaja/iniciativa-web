@@ -1,0 +1,11 @@
+---
+import PageLayout from "../layouts/page-layout/page-layout.astro";
+import {PostsService} from "../services/posts-service.ts";
+import Post from "../compositions/post/post.astro";
+---
+
+<PageLayout>
+	{PostsService.posts.map(x => 
+        <Post post={x}/>
+    )}
+</PageLayout>

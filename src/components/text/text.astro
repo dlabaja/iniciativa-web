@@ -35,8 +35,8 @@ const getFontSize = (fontSize: FontSize) => {
 
 <p class:list={[
     styles.text,
-    getFontSize(fontSize ?? FontSize.BASE_14),
-    fontWeight
-]}>
+    getFontSize(fontSize),
+]}
+style={{fontWeight: fontWeight}}>
     <slot/>
 </p>

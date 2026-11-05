@@ -13,6 +13,10 @@ export default defineConfig({
                     additionalData: `@use "vars" as *;`,
                 },
             },
+            modules: {
+                // převádí CSS kebab-case na JS camelCase
+                localsConvention: 'camelCase',
+            },
         },
     },
 });
