@@ -1,0 +1,17 @@
+---
+import FlexColumn from '../flex/flex-column.astro';
+import {AlignItems, FlexGap} from "../../enums/flex.ts";
+import CalendarHeader from './calendar-header.astro';
+import CalendarMonth from './calendar-month.astro';
+
+interface Props {
+    date: Date
+}
+
+const {date} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
+    <CalendarHeader date={date} monthCount={1}/>
+    <CalendarMonth monthStart={date}></CalendarMonth>
+</FlexColumn>
