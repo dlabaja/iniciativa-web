@@ -1,6 +1,6 @@
-import {Flex} from "./flex.tsx";
-import {IFlexItemProps} from "./flex.ts";
+import {IFlexItemProps} from "./flex-props.ts";
 import {FlexGap} from "../../enums/flex.ts";
+import {Flex} from "./flex.tsx";
 
 interface Props extends IFlexItemProps {
 }

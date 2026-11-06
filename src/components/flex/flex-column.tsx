@@ -1,5 +1,5 @@
+import {IFlexLayoutProps} from "./flex-props.ts";
 import {Flex} from "./flex.tsx";
-import {IFlexLayoutProps} from "./flex.ts";
 
 interface Props extends IFlexLayoutProps {
 }

@@ -3,25 +3,20 @@ import {AlignItems, FlexGap} from "../../enums/flex.ts";
 import {CalendarHeader} from './calendar-header.tsx';
 import {CalendarMonth} from './calendar-month.tsx';
 import {useState} from "preact/hooks";
+import {ICalendarProps} from "./calendar-props.ts";
+import {addMonths, getMonth, getYear, startOfMonth} from "date-fns";
 
-interface Props {
-    date: Date
-}
-
-export function Calendar(props: Props) {
-    const [date, setDate] = useState(props.date);
+export function CalendarComponent(props: ICalendarProps) {
+    const [date, setDate] = useState(props.startDate);
+    const {events} = props;
     
     const onDateChange = (monthCount: number) => {
-        // todo přepsat do datefns
-        const _date = new Date(date.getTime());
-        _date.setMonth(_date.getMonth() + monthCount)
-        //_date.setDate(1);
-        setDate(_date)
+        setDate(addMonths(date, monthCount))
     }
 
     return <FlexColumn gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
         <CalendarHeader date={date} monthCount={1} onDateChange={onDateChange}/>
-        <CalendarMonth year={date.getFullYear()} monthIndex={date.getMonth()}></CalendarMonth>
+        <CalendarMonth startOfMonth={startOfMonth(date)} events={events}/>
     </FlexColumn>
 }
 

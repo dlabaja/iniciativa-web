@@ -1,3 +1,7 @@
 .day {
   width: 30px;
+  
+  &.grayed {
+    color: darkgray;
+  } 
 }

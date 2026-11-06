@@ -3,6 +3,7 @@ import Header from '../../compositions/header/header.astro';
 import Footer from "../../compositions/footer/footer.astro";
 import styles from "./page-layout.module.scss"
 import PageContent from '../../compositions/page-content/page-content.astro';
+import {ServerInit} from "../../init/server-init.ts";
 
 interface Props {
     title?: string
@@ -11,6 +12,8 @@ interface Props {
 const {title} = Astro.props;
 const defaultTitle = "Olomoucké iniciativy";
 const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
+
+ServerInit();
 ---
 
 <html lang="cs">
@@ -27,5 +30,12 @@ const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
     <slot/>
 </PageContent>
 <Footer/>
+<script>
+    import {ClientInit} from "../../init/client-init.ts";
+
+    {
+        ClientInit()
+    }
+</script>
 </body>
 </html>

@@ -1,24 +1,26 @@
 import {FlexColumn} from '../flex/flex-column.tsx';
 import {FlexGap} from "../../enums/flex.ts";
 import {CalendarWeek} from './calendar-week.tsx';
+import {CollectionEntry} from "astro:content";
+import {addWeeks, getMonth, isSameWeek, startOfWeek} from "date-fns";
 
 interface Props {
-    year: number
-    monthIndex: number
+    startOfMonth: Date
+    events: CollectionEntry<"events">[]
 }
 
 export function CalendarMonth(props: Props) {
-    const {year, monthIndex} = props;
-    const date = new Date(year, monthIndex, 0);
-    const firstDayOfMonth = (date.getDay() - 1) % 7; // pondělí je první
-    console.log(date, firstDayOfMonth)
-    date.setDate(date.getDate() - firstDayOfMonth + 1)
+    const {startOfMonth, events} = props;
+    const firstDay = startOfWeek(startOfMonth);
+    console.log(firstDay, startOfMonth)
 
     return <FlexColumn gap={FlexGap.TINY_8}>
         {Array.from({length: 6}).map((_, i) => {
-                const _date = new Date(date);
-                _date.setDate(date.getDate() + (i * 7));
-                return <CalendarWeek weekStart={_date}/>;
+                const weekStart = addWeeks(firstDay, i);
+                const weekEvents = events.filter(x =>
+                    isSameWeek(x.data.start, weekStart))
+
+                return <CalendarWeek weekStart={weekStart} events={weekEvents} currentMonth={getMonth(startOfMonth)}/>;
             }
         )}
     </FlexColumn>

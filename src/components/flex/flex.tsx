@@ -1,5 +1,5 @@
 import styles from "./flex.module.scss"
-import {IFlexLayoutProps} from "./flex.ts";
+import {IFlexLayoutProps} from "./flex-props.ts";
 import {AlignItems, FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {cn} from "../../utils/style-utils.ts";
 

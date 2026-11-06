@@ -1,0 +1,9 @@
+---
+import {CalendarComponent} from "./calendar-component.tsx";
+import {ICalendarProps} from "./calendar-props.ts";
+
+interface Props extends ICalendarProps {
+}
+---
+
+<CalendarComponent {...Astro.props} client:load/>
