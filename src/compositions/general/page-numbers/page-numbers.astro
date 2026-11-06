@@ -1,0 +1,21 @@
+---
+import FlexRow from '../../../components/flex/flex-row.astro';
+import {FlexGap} from "../../../enums/flex.ts";
+import Link from "../../../components/link/link.astro";
+
+interface Props {
+    count: number
+    pageLink: (page: number) => string
+}
+
+const {count, pageLink} = Astro.props;
+---
+
+<FlexRow gap={FlexGap.TINY_8}>
+    {Array.from({length: count}).map((_, num) => {
+        const i = num + 1;
+        return <Link route={pageLink(i)}>
+            {i}
+        </Link>
+    })}
+</FlexRow>

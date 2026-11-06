@@ -1,0 +1,23 @@
+---
+import {CollectionEntry} from "astro:content";
+import { FlexGap, AlignItems } from "../../../../enums/flex";
+import { getPostUrl } from "../../../../router/route";
+import { PostsService } from "../../../../services/posts-service";
+import Post from "../post/post.astro";
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import Link from "../../../../components/link/link.astro";
+
+interface Props {
+    posts: CollectionEntry<"posts">[]
+}
+
+const {posts} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.FLEX_START}>
+    {posts.map(post =>
+            <Link route={getPostUrl(PostsService.getId(post.data.title))}>
+                <Post post={post}/>
+            </Link>
+    )}
+</FlexColumn>

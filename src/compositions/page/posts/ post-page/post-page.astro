@@ -1,0 +1,23 @@
+---
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import Heading from "../../../../components/heading/heading.astro";
+import {AlignItems, Element, FlexGap} from "../../../../enums/flex.ts";
+import {CollectionEntry} from "astro:content";
+import PostSection from "../post-section/post-section.astro";
+import {PostsService} from "../../../../services/posts-service.ts";
+import PageNumbers from "../../../general/page-numbers/page-numbers.astro";
+import {getPostPageUrl} from "../../../../router/route.ts";
+
+interface Props {
+    page: number
+    allPosts: CollectionEntry<"posts">[]
+}
+
+const {page, allPosts} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.LARGE_32} element={Element.SECTION} alignItems={AlignItems.CENTER}>
+    <Heading level={1} text="Novinky"/>
+    <PostSection posts={PostsService.getPosts(page, allPosts)}/>
+    <PageNumbers count={PostsService.pageCount(allPosts)} pageLink={(i) => getPostPageUrl(i)}/>
+</FlexColumn>
