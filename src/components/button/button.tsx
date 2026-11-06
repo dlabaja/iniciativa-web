@@ -2,12 +2,13 @@ import styles from "./button.module.scss"
 
 interface Props {
     text: string;
+    onClick: () => void
 }
 
 export function Button(props: Props) {
-    const {text} = props;
+    const {text, onClick} = props;
 
-    return <button class={styles.button}>
+    return <button class={styles.button} onClick={() => onClick()}>
         {text}
     </button>
 }
