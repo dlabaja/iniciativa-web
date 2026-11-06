@@ -11,14 +11,17 @@ import {cn} from "../../utils/style-utils.ts";
 interface Props {
     date: Date
     grayed: boolean
-    event?: CollectionEntry<"events">
+    events: CollectionEntry<"events">[]
+    onEventClick: (event: CollectionEntry<"events">[]) => void
 }
 
 export function CalendarDay(props: Props) {
-    const {date, grayed, event} = props;
+    const {date, grayed, events, onEventClick} = props;
     const day = getDate(date);
-    const content = event 
-        ? <Button text={day.toString()} onClick={() => {}}/>
+    const content = events.length > 0
+        ? <Button text={day.toString()} onClick={() => {
+            onEventClick(events);
+        }}/>
         : day;
 
     return <FlexItem alignItems={AlignItems.CENTER}>

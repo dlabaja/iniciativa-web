@@ -1,8 +1,8 @@
 ---
-import Header from '../../compositions/header/header.astro';
-import Footer from "../../compositions/footer/footer.astro";
+import Header from '../../compositions/general/header/header.astro';
+import Footer from "../../compositions/general/footer/footer.astro";
 import styles from "./page-layout.module.scss"
-import PageContent from '../../compositions/page-content/page-content.astro';
+import Main from '../../compositions/general/main/main.astro';
 import {ServerInit} from "../../init/server-init.ts";
 
 interface Props {
@@ -26,9 +26,9 @@ ServerInit();
 </head>
 <body class={styles.body}>
 <Header/>
-<PageContent>
+<Main>
     <slot/>
-</PageContent>
+</Main>
 <Footer/>
 <script>
     import {ClientInit} from "../../init/client-init.ts";

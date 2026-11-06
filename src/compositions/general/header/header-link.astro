@@ -1,0 +1,19 @@
+---
+import {Route} from "../../../router/route.ts";
+import {FontSize} from "../../../enums/text.ts";
+import {Text} from "../../../components/text/text.tsx";
+import {Link} from "../../../components/link/link.tsx";
+
+interface Props {
+    route: Route
+    text: string
+}
+
+const {route, text} = Astro.props;
+---
+
+<Link route={route}>
+    <Text fontSize={FontSize.M_24}>
+        {text}
+    </Text>
+</Link>

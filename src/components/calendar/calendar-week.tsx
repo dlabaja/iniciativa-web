@@ -8,10 +8,11 @@ interface Props {
     weekStart: Date
     currentMonth: number 
     events: CollectionEntry<"events">[]
+    onEventClick: (event: CollectionEntry<"events">[]) => void
 }
 
 export function CalendarWeek(props: Props) {
-    const {weekStart, currentMonth, events} = props;
+    const {weekStart, currentMonth, events, onEventClick} = props;
 
     return <FlexRow gap={FlexGap.SMALLEST_4} justifyContent={JustifyContent.SPACE_BETWEEN} fullWidth>
         {Array.from({length: 7})
@@ -19,10 +20,10 @@ export function CalendarWeek(props: Props) {
                 const date = addDays(weekStart, i);
                 
                 const grayed = getMonth(date) !== currentMonth
-                const event = events.filter(x => 
-                    isSameDay(date, x.data.start))[0]
+                const dayEvents = events.filter(x => 
+                    isSameDay(date, x.data.start))
                 
-                return <CalendarDay date={date} grayed={grayed} event={event}/>;
+                return <CalendarDay date={date} grayed={grayed} events={dayEvents} onEventClick={onEventClick}/>;
             })}
     </FlexRow>
 }

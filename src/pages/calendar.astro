@@ -1,11 +1,11 @@
 ---
 import PageLayout from "../layouts/page-layout/page-layout.astro";
-import CalendarComponent from "../components/calendar/calendar.astro";
 import {getCollection} from "astro:content";
+import { CalendarSection } from "../compositions/page/calendar/calendar-section/calendar-section";
 
 const events = await getCollection("events");
 ---
 
 <PageLayout>
-	<CalendarComponent startDate={new Date(2026, 10, 3)} events={events}/>
+	<CalendarSection events={events} client:load/>
 </PageLayout>
