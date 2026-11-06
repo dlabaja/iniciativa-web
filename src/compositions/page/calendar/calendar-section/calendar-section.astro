@@ -1,0 +1,12 @@
+---
+import {CalendarSection as CalendarSectionComponent, ICalendarSectionProps} from './calendar-section.tsx';
+
+interface Props extends Omit<ICalendarSectionProps, 'children'> {
+}
+
+const props = Astro.props;
+---
+
+<Fragment client:load>
+    <CalendarSectionComponent {...props}/>
+</Fragment>

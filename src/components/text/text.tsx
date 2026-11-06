@@ -1,16 +1,18 @@
+// export
+
 import {FontWeight, FontSize, TextAlign} from "../../enums/text.ts";
 import styles from "./text.module.scss"
 import {cn} from "../../utils/style-utils.ts";
 import {ReactNode} from "preact/compat";
 
-interface Props {
+export interface ITextProps {
     fontSize: FontSize
     fontWeight?: FontWeight
     textAlign?: TextAlign
     children: ReactNode
 }
 
-export function Text(props: Props) {
+export function Text(props: ITextProps) {
     const {fontWeight, fontSize, textAlign, children} = props;
 
     const getFontSize = (fontSize: FontSize) => {

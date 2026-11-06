@@ -2,7 +2,7 @@ import {FlexRow} from '../flex/flex-row.tsx';
 import {CalendarDay} from './calendar-day.tsx';
 import {FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {CollectionEntry} from "astro:content";
-import {addDays, differenceInDays, getMonth, isSameDay} from "date-fns";
+import {addDays, differenceInDays, getMonth, isAfter, isBefore, isSameDay} from "date-fns";
 
 interface Props {
     weekStart: Date
@@ -21,7 +21,7 @@ export function CalendarWeek(props: Props) {
                 
                 const grayed = getMonth(date) !== currentMonth
                 const dayEvents = events.filter(x => 
-                    isSameDay(date, x.data.start))
+                    isSameDay(date, x.data.start) || (isAfter(date, x.data.start) && isBefore(date, x.data.end)))
                 
                 return <CalendarDay date={date} grayed={grayed} events={dayEvents} onEventClick={onEventClick}/>;
             })}

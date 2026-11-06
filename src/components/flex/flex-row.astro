@@ -1,0 +1,12 @@
+---
+import {FlexRow as FlexRowComponent, IFlexRowProps} from './flex-row.tsx';
+
+interface Props extends Omit<IFlexRowProps, 'children'> {
+}
+
+const props = Astro.props;
+---
+
+<FlexRowComponent {...props}>
+    <slot/>
+</FlexRowComponent>

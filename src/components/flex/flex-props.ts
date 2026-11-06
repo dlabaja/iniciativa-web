@@ -1,7 +1,7 @@
 import {AlignItems, FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {CSSProperties, ReactNode} from "preact/compat";
 
-export interface IFlexItemProps {
+export interface IFlexProps {
     alignItems?: AlignItems
     mobileAlignItems?: AlignItems
     justifyContent?: JustifyContent
@@ -12,7 +12,7 @@ export interface IFlexItemProps {
     children: ReactNode
 }
 
-export interface IFlexLayoutProps extends IFlexItemProps {
+export interface IFlexLayoutProps extends IFlexProps {
     gap: FlexGap
     mobileGap?: FlexGap
     responsive?: boolean

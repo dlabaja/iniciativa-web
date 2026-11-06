@@ -1,0 +1,12 @@
+---
+import {Link as LinkComponent, ILinkProps} from './link.tsx';
+
+interface Props extends Omit<ILinkProps, 'children'> {
+}
+
+const props = Astro.props;
+---
+
+<LinkComponent {...props}>
+    <slot/>
+</LinkComponent>
