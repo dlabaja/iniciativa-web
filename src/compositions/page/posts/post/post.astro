@@ -1,10 +1,14 @@
 ---
 import FlexColumn from "../../../../components/flex/flex-column.astro";
 import FlexRow from "../../../../components/flex/flex-row.astro";
-import {FlexGap} from "../../../../enums/flex.ts";
+import {Element, FlexGap} from "../../../../enums/flex.ts";
 import {FontSize, FontWeight} from "../../../../enums/text.ts";
 import {CollectionEntry, render} from "astro:content";
 import Text from "../../../../components/text/text.astro";
+import Link from "../../../../components/link/link.astro";
+import {getPostUrl} from "../../../../router/route.ts";
+import {PostsService} from "../../../../services/posts-service.ts";
+import {format} from "date-fns";
 
 interface Props {
     post: CollectionEntry<"posts">
@@ -15,15 +19,16 @@ const {title, author, date} = post.data;
 const {Content} = await render(post);
 ---
 
-<article>
-    <FlexRow gap={FlexGap.TINY_8}>
-        <FlexColumn gap={FlexGap.TINY_8}>
-            <Text fontSize={FontSize.L_32} fontWeight={FontWeight.SEMIBOLD}>
-                {title}
-            </Text>
-            <Text fontSize={FontSize.BASE_14}>
-                <Content/>
-            </Text>
-        </FlexColumn>
-    </FlexRow>
-</article>
+<FlexRow gap={FlexGap.SMALLEST_4} element={Element.ARTICLE}>
+    <FlexColumn gap={FlexGap.SMALLEST_4}>
+        <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
+            {title}
+        </Text>
+        <Text fontSize={FontSize.BASE_14} fontWeight={FontWeight.SEMIBOLD}>
+            {author} | {format(date, "dd. MMMM yyyy")}
+        </Text>
+        <Text fontSize={FontSize.BASE_14}>
+            <Content/>
+        </Text>
+    </FlexColumn>
+</FlexRow>

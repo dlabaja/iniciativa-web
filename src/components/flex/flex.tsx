@@ -1,7 +1,8 @@
 import styles from "./flex.module.scss"
 import {IFlexLayoutProps} from "./flex-props.ts";
-import {AlignItems, FlexGap, JustifyContent} from "../../enums/flex.ts";
+import {AlignItems, Element, FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {cn} from "../../utils/style-utils.ts";
+import {JSX} from "preact";
 
 interface Props extends IFlexLayoutProps {
     isRow: boolean
@@ -12,7 +13,7 @@ export function Flex(props: Props) {
         isRow, gap, mobileGap,
         alignItems = AlignItems.FLEX_START, mobileAlignItems,
         justifyContent = JustifyContent.CENTER, mobileJustifyContent,
-        wrap, grow, responsive, fullWidth, style, children
+        wrap, grow, responsive, fullWidth, style, children, element
     } = props;
 
     const getGap = (val: FlexGap, isMobile: boolean): string => {
@@ -71,8 +72,10 @@ export function Flex(props: Props) {
                 return styles[`${prefix}stretch`];
         }
     };
+    
+    const Elem = (element || Element.DIV) as keyof JSX.IntrinsicElements;
 
-    return <div className={cn(
+    return <Elem className={cn(
         styles.flex,
         isRow && styles.row,
         gap && getGap(gap, false),
@@ -88,5 +91,5 @@ export function Flex(props: Props) {
     )}
                 style={style}>
         {children}
-    </div>
+    </Elem>
 }

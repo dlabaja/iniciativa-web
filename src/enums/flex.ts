@@ -24,3 +24,12 @@ export enum JustifyContent {
     SPACE_BETWEEN = "space-between",
     STRETCH = "stretch"
 }
+
+export enum Element {
+    DIV = "div",
+    SECTION = "section",
+    ARTICLE = "article",
+    MAIN = "main",
+    HEADER = "header",
+    FOOTER = "footer"
+}

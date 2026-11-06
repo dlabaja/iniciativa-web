@@ -7,6 +7,4 @@ interface Props extends Omit<IHeadingProps, 'children'> {
 const props = Astro.props;
 ---
 
-<HeadingComponent {...props}>
-    <slot/>
-</HeadingComponent>
+<HeadingComponent {...props}/>

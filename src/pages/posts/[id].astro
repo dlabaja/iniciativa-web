@@ -1,0 +1,25 @@
+---
+import {getCollection, render} from "astro:content";
+import {PostsService} from "../../services/posts-service.ts";
+import PageLayout from "../../layouts/page-layout/page-layout.astro";
+import Post from "../../compositions/page/posts/post/post.astro";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("posts");
+
+    return posts.map(x => {
+        return {
+            params: {id: PostsService.getId(x.data.title)},
+            props: {post: x}
+        };
+    })
+}
+
+const {post} = Astro.props;
+const {Content} = await render(post);
+---
+
+<PageLayout>
+    <Post post={post}/>
+</PageLayout>
+

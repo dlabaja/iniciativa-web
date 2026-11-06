@@ -18,9 +18,7 @@ const {name, logo, facebook, email, instagram} = Astro.props;
 ---
 
 <FlexColumn gap={FlexGap.TINY_8}>
-    <Heading level={2}>
-        {name}
-    </Heading>
+    <Heading level={2} text={name}/>
     <FlexRow gap={FlexGap.TINY_8}>
         <FlexColumn gap={FlexGap.SMALLEST_4}>
             {instagram &&

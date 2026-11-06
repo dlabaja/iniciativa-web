@@ -1,13 +1,28 @@
 ---
 import PageLayout from "../layouts/page-layout/page-layout.astro";
 import Post from "../compositions/page/posts/post/post.astro";
-import { getCollection } from "astro:content";
+import {getCollection} from "astro:content";
+import FlexColumn from "../components/flex/flex-column.astro";
+import {AlignItems, Element, FlexGap} from "../enums/flex.ts";
+import Heading from "../components/heading/heading.astro";
+import FlexRow from "../components/flex/flex-row.astro";
+import {Link} from "../components/link/link";
+import {getPostUrl} from "../router/route";
+import {PostsService} from "../services/posts-service";
+import FlexItem from "../components/flex/flex-item.astro";
 
 const posts = await getCollection("posts");
 ---
 
 <PageLayout>
-	{posts.map(x => 
-        <Post post={x}/>
-    )}
+    <FlexColumn gap={FlexGap.LARGE_32} element={Element.SECTION} alignItems={AlignItems.CENTER}>
+        <Heading level={1} text="Novinky"/>
+        <FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.FLEX_START}>
+            {posts.map(post =>
+                    <Link route={getPostUrl(PostsService.getId(post.data.title))}>
+                        <Post post={post}/>
+                    </Link>
+            )}
+        </FlexColumn>
+    </FlexColumn>
 </PageLayout>
