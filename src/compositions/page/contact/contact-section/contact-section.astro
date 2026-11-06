@@ -1,0 +1,43 @@
+---
+import FlexColumn from '../../../../components/flex/flex-column.astro';
+import Heading from "../../../../components/heading/heading.astro";
+import {FlexGap} from "../../../../enums/flex.ts";
+import ContactCard from '../contact-card/contact-card.astro';
+import iols from "../../../../assets/logo/iols.png"
+import upzm from "../../../../assets/logo/up-za-media.svg"
+import szk from "../../../../assets/logo/stojime-za-kulturou.svg"
+
+interface Props {
+}
+
+const {} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.MEDIUM_24}>
+    <Heading level={1}>
+        Kontakt
+    </Heading>
+    <FlexColumn gap={FlexGap.MEDIUM_24}>
+        <ContactCard
+                name="Iniciativa olomouckých studentů"
+                logo={iols}
+                instagram="https://www.instagram.com/iniciativa_ols/"
+                facebook="https://www.facebook.com/iniciativa_ols/"
+                email="iniciativaols@gmail.com"
+        />
+        <ContactCard
+                name="Studenti UP za média"
+                logo={upzm}
+                instagram=""
+                facebook=""
+                email=""
+        />
+        <ContactCard
+                name="Stojíme za kulturou"
+                logo={szk}
+                instagram=""
+                facebook=""
+                email=""
+        />
+    </FlexColumn>
+</FlexColumn>

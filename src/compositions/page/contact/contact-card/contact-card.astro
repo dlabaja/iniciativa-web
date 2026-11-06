@@ -1,0 +1,35 @@
+---
+import {FlexGap} from "../../../../enums/flex.ts";
+import Image from "../../../../components/image/image.astro";
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import FlexRow from "../../../../components/flex/flex-row.astro";
+import Heading from "../../../../components/heading/heading.astro";
+import ContactLink from "./contact-link.astro";
+
+interface Props {
+    name: string
+    logo: ImageMetadata
+    instagram?: string
+    facebook?: string
+    email?: string
+}
+
+const {name, logo, facebook, email, instagram} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.TINY_8}>
+    <Heading level={2}>
+        {name}
+    </Heading>
+    <FlexRow gap={FlexGap.TINY_8}>
+        <FlexColumn gap={FlexGap.SMALLEST_4}>
+            {instagram &&
+                    <ContactLink url={instagram}/>}
+            {facebook &&
+                    <ContactLink url={facebook}/>}
+            {email &&
+                    <ContactLink url={email} mail/>}
+        </FlexColumn>
+        <Image image={logo} alt=`Logo ${name}` width={100}/>
+    </FlexRow>
+</FlexColumn>

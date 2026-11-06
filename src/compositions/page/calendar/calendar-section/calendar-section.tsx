@@ -7,11 +7,11 @@ import {Calendar} from "../../../../components/calendar/calendar.tsx";
 import {Event} from "../event/event.tsx";
 import {useState} from "preact/hooks";
 
-export interface ICalendarSection {
+export interface ICalendarSectionProps {
     events: CollectionEntry<"events">[]
 }
 
-export function CalendarSection(props: ICalendarSection) {
+export function CalendarSection(props: ICalendarSectionProps) {
     const {events} = props;
     const [displayedEvents, setDisplayedEvents] = useState<CollectionEntry<"events">[] | null>(null);
 

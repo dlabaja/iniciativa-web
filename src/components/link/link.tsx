@@ -6,13 +6,15 @@ import {ReactNode} from "preact/compat";
 
 export interface ILinkProps {
 	route: Route | string
+    mail?: boolean
     children: ReactNode
 }
 
 export function Link(props: ILinkProps) {
-    const {route, children} = props;
+    const {route, children, mail} = props;
+    const href = mail ? `mailto:${route}` : route;
 
-    return <a href={route} class={styles.link}>
+    return <a href={href} class={styles.link}>
         {children}
     </a>   
 }

@@ -1,0 +1,12 @@
+---
+import {Heading as HeadingComponent, IHeadingProps} from './heading.tsx';
+
+interface Props extends Omit<IHeadingProps, 'children'> {
+}
+
+const props = Astro.props;
+---
+
+<HeadingComponent {...props}>
+    <slot/>
+</HeadingComponent>
