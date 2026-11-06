@@ -1,5 +1,5 @@
 import {AlignItems, FlexGap, JustifyContent} from "../../enums/flex.ts";
-import CSSProperties = astroHTML.JSX.CSSProperties;
+import {CSSProperties, ReactNode} from "preact/compat";
 
 export interface IFlexItemProps {
     alignItems?: AlignItems
@@ -9,6 +9,7 @@ export interface IFlexItemProps {
     grow?: boolean
     fullWidth?: boolean
     style?: CSSProperties
+    children: ReactNode
 }
 
 export interface IFlexLayoutProps extends IFlexItemProps {

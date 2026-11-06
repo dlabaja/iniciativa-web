@@ -5,3 +5,7 @@ export function px(num: number) {
 export function rem(num: number) {
     return `${num}rem`
 }
+
+export function cn(...classes: (string|undefined|false)[]) {
+    return classes.join(" ")
+}
