@@ -4,6 +4,8 @@ import Heading from "../../../../components/heading/heading.astro";
 import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
 import ContactCard from '../contact-card/contact-card.astro';
 import {Organization} from "../../../../enums/organization.ts";
+import ContactForm from '../../../contact-form/contact-form.astro';
+import { Gap } from '../../../../components/gap/gap';
 
 interface Props {
 }
@@ -32,5 +34,8 @@ const {} = Astro.props;
                 facebook="https://www.facebook.com/iniciativa_ols/"
                 email="iniciativaols@gmail.com"
         />
+        <Gap height={48}/>
+        <ContactForm/>
+        <Gap height={48}/>
     </FlexColumn>
 </FlexColumn>

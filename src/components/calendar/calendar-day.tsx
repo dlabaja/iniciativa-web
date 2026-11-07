@@ -19,9 +19,9 @@ export function CalendarDay(props: Props) {
     const {date, grayed, events, onEventClick} = props;
     const day = getDate(date);
     const content = events.length > 0
-        ? <Button text={day.toString()} onClick={() => {
+        ? <button onClick={() => {
             onEventClick(events);
-        }}/>
+        }}>{day.toString()}</button>
         : day;
 
     return <FlexItem alignItems={AlignItems.CENTER}>

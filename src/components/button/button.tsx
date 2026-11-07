@@ -10,7 +10,10 @@ export interface IButtonProps {
 export function Button(props: IButtonProps) {
     const {text, onClick} = props;
 
-    return <button class={styles.button} onClick={() => onClick()}>
+    return <button
+        class={styles.button}
+        onClick={() => onClick()}
+    >
         {text}
     </button>
 }

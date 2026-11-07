@@ -25,5 +25,6 @@ export default defineConfig({
     markdown: {
         rehypePlugins: [rehypeSanitize],
     },
+    site: 'https://dlabaja.github.io',
     integrations: [preact()],
 });
