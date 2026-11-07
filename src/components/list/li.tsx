@@ -1,13 +1,11 @@
-// export
-
 import {ReactNode} from "preact/compat";
 
-export interface ILiProps {
+interface Props {
     children: ReactNode
 }
 
-export function Li(props: ILiProps) {
+export function Li(props: Props) {
     const {children} = props;
-    
+
     return <li>{children}</li>
 }

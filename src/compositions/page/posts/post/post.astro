@@ -1,13 +1,10 @@
 ---
-import FlexColumn from "../../../../components/flex/flex-column.astro";
-import FlexRow from "../../../../components/flex/flex-row.astro";
+import {FlexColumn} from "../../../../components/flex/flex-column";
+import {FlexRow} from "../../../../components/flex/flex-row";
+import {Text} from "../../../../components/text/text";
 import {Element, FlexGap} from "../../../../enums/flex.ts";
 import {FontSize, FontWeight} from "../../../../enums/text.ts";
 import {CollectionEntry, render} from "astro:content";
-import Text from "../../../../components/text/text.astro";
-import Link from "../../../../components/link/link.astro";
-import {getPostUrl} from "../../../../router/route.ts";
-import {PostsService} from "../../../../services/posts-service.ts";
 import {format} from "date-fns";
 
 interface Props {

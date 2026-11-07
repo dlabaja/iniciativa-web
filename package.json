@@ -6,8 +6,8 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "node scripts/tsx-to-astro.ts && astro dev",
-    "build": "node scripts/tsx-to-astro.ts && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
     "deploy": "node scripts/deploy.ts",
     "astro": "astro"

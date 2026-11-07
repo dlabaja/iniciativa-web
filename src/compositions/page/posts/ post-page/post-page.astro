@@ -1,12 +1,12 @@
 ---
-import FlexColumn from "../../../../components/flex/flex-column.astro";
-import Heading from "../../../../components/heading/heading.astro";
 import {AlignItems, Element, FlexGap} from "../../../../enums/flex.ts";
 import {CollectionEntry} from "astro:content";
 import PostSection from "../post-section/post-section.astro";
 import {PostsService} from "../../../../services/posts-service.ts";
 import PageNumbers from "../../../general/page-numbers/page-numbers.astro";
 import {getPostPageUrl} from "../../../../router/route.ts";
+import { FlexColumn } from "../../../../components/flex/flex-column";
+import { Heading } from "../../../../components/heading/heading";
 
 interface Props {
     page: number

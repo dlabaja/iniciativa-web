@@ -3,14 +3,14 @@ import {FlexGap} from "../../../enums/flex.ts";
 import {Button} from "../../button/button.tsx";
 import styles from "./text-box.module.scss"
 
-export interface ITextBoxProps {
+interface Props {
     name: string
     onButtonClick: (inputValue: string) => void
     buttonText: string
     placeholder?: string
 }
 
-export function TextBox(props: ITextBoxProps) {
+export function TextBox(props: Props) {
     const {name, placeholder, buttonText, onButtonClick} = props;
 
     return <FlexRow gap={FlexGap.TINY_8} fullWidth>
@@ -21,8 +21,8 @@ export function TextBox(props: ITextBoxProps) {
             className={styles.textBox}
             type={"text"}
         />
-        <Button 
-            text={buttonText} 
+        <Button
+            text={buttonText}
             onClick={() => {
                 const inputElement = document.getElementById(name) as HTMLInputElement;
                 if (!inputElement || !inputElement.value) {

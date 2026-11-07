@@ -1,5 +1,3 @@
-// client
-
 import {FlexColumn} from '../flex/flex-column.tsx';
 import {AlignItems, FlexGap} from "../../enums/flex.ts";
 import {CalendarHeader} from './calendar-header.tsx';
@@ -8,16 +6,16 @@ import {useState} from "preact/hooks";
 import {addMonths, startOfMonth} from "date-fns";
 import {CollectionEntry} from "astro:content";
 
-export interface ICalendarProps {
+interface Props {
     startDate: Date
     events: CollectionEntry<"events">[]
     onEventClick: (event: CollectionEntry<"events">[]) => void
 }
 
-export function Calendar(props: ICalendarProps) {
+export function Calendar(props: Props) {
     const [date, setDate] = useState(props.startDate);
     const {events, onEventClick} = props;
-    
+
     const onDateChange = (monthCount: number) => {
         setDate(addMonths(date, monthCount))
     }

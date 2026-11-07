@@ -1,12 +1,12 @@
 ---
-import FlexColumn from "../../../../components/flex/flex-column.astro";
-import Heading from "../../../../components/heading/heading.astro";
-import {FlexGap} from "../../../../enums/flex.ts";
-import Text from "../../../../components/text/text.astro";
-import {FontSize} from "../../../../enums/text.ts";
-import List from "../../../../components/list/list.astro";
-import {ListType} from "../../../../enums/list.ts";
-import Li from "../../../../components/list/li.astro";
+import {FlexColumn} from "../../../../components/flex/flex-column";
+import {Heading} from "../../../../components/heading/heading";
+import {Li} from "../../../../components/list/li";
+import {List} from "../../../../components/list/list";
+import {Text} from "../../../../components/text/text";
+import {FlexGap} from "../../../../enums/flex";
+import {ListType} from "../../../../enums/list";
+import {FontSize} from "../../../../enums/text";
 ---
 
 <FlexColumn gap={FlexGap.SMALL_16}>
@@ -20,7 +20,8 @@ import Li from "../../../../components/list/li.astro";
             </Li>
             <Li>
                 <Text fontSize={FontSize.M_24}>
-                    Prosazovat transparentní a stabilní podmínky financování, které umožní médiím plnit jejich veřejnoprávní
+                    Prosazovat transparentní a stabilní podmínky financování, které umožní médiím plnit jejich
+                    veřejnoprávní
                     poslání.
                 </Text>
             </Li>

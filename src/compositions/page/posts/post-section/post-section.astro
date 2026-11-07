@@ -1,11 +1,11 @@
 ---
 import {CollectionEntry} from "astro:content";
-import { FlexGap, AlignItems } from "../../../../enums/flex";
-import { getPostUrl } from "../../../../router/route";
-import { PostsService } from "../../../../services/posts-service";
+import {FlexGap, AlignItems} from "../../../../enums/flex";
+import {getPostUrl} from "../../../../router/route";
+import {PostsService} from "../../../../services/posts-service";
 import Post from "../post/post.astro";
-import FlexColumn from "../../../../components/flex/flex-column.astro";
-import Link from "../../../../components/link/link.astro";
+import {FlexColumn} from "../../../../components/flex/flex-column";
+import {Link} from "../../../../components/link/link";
 
 interface Props {
     posts: CollectionEntry<"posts">[]

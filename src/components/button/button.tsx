@@ -1,13 +1,11 @@
-// export
-
 import styles from "./button.module.scss"
 
-export interface IButtonProps {
+interface Props {
     text: string;
     onClick: () => void
 }
 
-export function Button(props: IButtonProps) {
+export function Button(props: Props) {
     const {text, onClick} = props;
 
     return <button

@@ -1,14 +1,12 @@
-// export
-
 import {IFlexLayoutProps} from "./flex-props.ts";
 import {Flex} from "./flex.tsx";
 
-export interface IFlexColumnProps extends IFlexLayoutProps {
+interface Props extends IFlexLayoutProps {
 }
 
-export function FlexColumn(props: IFlexColumnProps) {
+export function FlexColumn(props: Props) {
     const {children} = props;
-    
+
     return <Flex {...props} isRow={false}>
         {children}
     </Flex>

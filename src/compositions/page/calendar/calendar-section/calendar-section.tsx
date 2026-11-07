@@ -1,5 +1,3 @@
-// client
-
 import {CollectionEntry} from "astro:content";
 import {FlexColumn} from "../../../../components/flex/flex-column.tsx";
 import {AlignItems, FlexGap} from "../../../../enums/flex.ts";

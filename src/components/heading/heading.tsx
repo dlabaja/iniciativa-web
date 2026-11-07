@@ -1,17 +1,15 @@
-// export
-
 import {TextAlign} from "../../enums/text.ts";
 import styles from "./heading.module.scss"
 import {cn} from "../../utils/style-utils.ts";
 
-export interface IHeadingProps {
+interface Props {
     text: string
     level: 1 | 2 | 3 | 4 | 5 | 6
     textAlign?: TextAlign
     textAlignMobile?: TextAlign
 }
 
-export function Heading(props: IHeadingProps) {
+export function Heading(props: Props) {
     const {textAlign, text, level, textAlignMobile} = props;
     const Tag: any = `h${level}`;
 
