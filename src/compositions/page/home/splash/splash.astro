@@ -1,0 +1,22 @@
+---
+import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
+import {Organization} from "../../../../enums/organization.ts";
+import Heading from "../../../../components/heading/heading.astro";
+import Logo from "../../../../components/logo/logo.astro";
+import FlexRow from "../../../../components/flex/flex-row.astro";
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import styles from "./splash.module.scss";
+import {TextAlign} from "../../../../enums/text.ts";
+---
+
+<FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER}>
+    <div class={styles.container}>
+        <Heading level={1} text="SPOJUJEME SÍLY" textAlignMobile={TextAlign.CENTER}/>
+    </div>
+    <FlexRow gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER} responsive wrap>
+        <Logo organization={Organization.IOLS} width={200}/>
+        <Logo organization={Organization.SUPZM} width={200}/>
+        <Logo organization={Organization.SZK} width={200}/>
+    </FlexRow>
+    <div style="height: 60px"/>
+</FlexColumn>

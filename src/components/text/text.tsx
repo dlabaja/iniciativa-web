@@ -1,6 +1,6 @@
 // export
 
-import {FontWeight, FontSize, TextAlign} from "../../enums/text.ts";
+import {FontSize, FontWeight, TextAlign} from "../../enums/text.ts";
 import styles from "./text.module.scss"
 import {cn} from "../../utils/style-utils.ts";
 import {ReactNode} from "preact/compat";
@@ -9,11 +9,12 @@ export interface ITextProps {
     fontSize: FontSize
     fontWeight?: FontWeight
     textAlign?: TextAlign
+    textAlignMobile?: TextAlign
     children: ReactNode
 }
 
 export function Text(props: ITextProps) {
-    const {fontWeight, fontSize, textAlign, children} = props;
+    const {fontWeight, fontSize, textAlign, children, textAlignMobile} = props;
 
     const getFontSize = (fontSize: FontSize) => {
         switch (fontSize) {
@@ -38,14 +39,26 @@ export function Text(props: ITextProps) {
         }
     }
 
+    const getTextAlign = (textAlign: TextAlign, isMobile: boolean) => {
+        const prefix = isMobile ? "mobile-" : "";
+
+        switch (textAlign) {
+            case TextAlign.START:
+                return styles[`${prefix}align-start`]
+            case TextAlign.CENTER:
+                return styles[`${prefix}align-center`]
+            case TextAlign.END:
+                return styles[`${prefix}align-end`]
+        }
+    }
+
     return <p className={cn(
         styles.text,
-        getFontSize(fontSize)
+        getFontSize(fontSize),
+        textAlign && getTextAlign(textAlign, false),
+        textAlignMobile && getTextAlign(textAlignMobile, true)
     )}
-       style={{
-           fontWeight: fontWeight,
-           textAlign: textAlign
-       }}>
+              style={{fontWeight: fontWeight}}>
         {children}
     </p>
 }

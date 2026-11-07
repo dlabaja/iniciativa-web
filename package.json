@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/tsx-to-astro.ts && astro dev",
-    "build": "astro build",
+    "build": "node scripts/tsx-to-astro.ts && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

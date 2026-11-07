@@ -1,7 +1,21 @@
 ---
 import PageLayout from "../layouts/page-layout/page-layout.astro";
+import FlexColumn from "../components/flex/flex-column.astro";
+import {AlignItems, Element, FlexGap} from "../enums/flex.ts";
+import Splash from "../compositions/page/home/splash/splash.astro";
+import Memorandum from "../compositions/page/home/memorandum/memorandum.astro";
+import Principles from "../compositions/page/home/principles/principles.astro";
+import Goals from "../compositions/page/home/goals/goals.astro";
+import Manifest from "../compositions/page/home/manifest/manifest.astro";
 ---
 
 <PageLayout>
-	amogus
+    <FlexColumn gap={FlexGap.EXTRA_BIG_64} element={Element.SECTION} alignItems={AlignItems.CENTER}>
+        <Splash/>
+        <Memorandum/>
+        <Principles/>
+        <Goals/>
+        <Manifest/>
+        <FlexColumn gap={FlexGap.EXTRA_BIG_64}/>
+    </FlexColumn>
 </PageLayout>

@@ -1,0 +1,28 @@
+---
+import Image from "../image/image.astro";
+import {Organization} from "../../enums/organization.ts";
+import iols from "../../assets/logo/iols.png"
+import supzm from "../../assets/logo/up-za-media.svg"
+import szk from "../../assets/logo/stojime-za-kulturou.svg"
+
+interface Props {
+    organization: Organization
+    width?: number 
+}
+
+const {organization, width} = Astro.props;
+
+const getLogo = (logo: Organization): ImageMetadata => {
+    switch (logo) {
+        case Organization.IOLS:
+            return iols;
+        case Organization.SUPZM:
+            return supzm
+        case Organization.SZK:
+            return szk
+    }
+}
+
+---
+
+<Image image={getLogo(organization)} width={width} alt=`Logo ${organization}`/>

@@ -1,25 +1,26 @@
 ---
-import {FlexGap} from "../../../../enums/flex.ts";
-import Image from "../../../../components/image/image.astro";
+import {FlexGap, JustifyContent} from "../../../../enums/flex.ts";
 import FlexColumn from "../../../../components/flex/flex-column.astro";
 import FlexRow from "../../../../components/flex/flex-row.astro";
 import Heading from "../../../../components/heading/heading.astro";
 import ContactLink from "./contact-link.astro";
+import {Organization} from "../../../../enums/organization.ts";
+import Logo from "../../../../components/logo/logo.astro";
+import styles from "./contact-card.module.scss"
 
 interface Props {
-    name: string
-    logo: ImageMetadata
+    organization: Organization 
     instagram?: string
     facebook?: string
     email?: string
 }
 
-const {name, logo, facebook, email, instagram} = Astro.props;
+const {organization, facebook, email, instagram} = Astro.props;
 ---
 
-<FlexColumn gap={FlexGap.TINY_8}>
-    <Heading level={2} text={name}/>
-    <FlexRow gap={FlexGap.TINY_8}>
+<FlexColumn gap={FlexGap.TINY_8} fullWidth>
+    <Heading level={2} text={organization}/>
+    <FlexRow gap={FlexGap.TINY_8} justifyContent={JustifyContent.SPACE_BETWEEN} fullWidth responsive>
         <FlexColumn gap={FlexGap.SMALLEST_4}>
             {instagram &&
                     <ContactLink url={instagram}/>}
@@ -28,6 +29,8 @@ const {name, logo, facebook, email, instagram} = Astro.props;
             {email &&
                     <ContactLink url={email} mail/>}
         </FlexColumn>
-        <Image image={logo} alt=`Logo ${name}` width={100}/>
+        <div class={styles.logo}>
+            <Logo organization={organization}/>
+        </div>
     </FlexRow>
 </FlexColumn>

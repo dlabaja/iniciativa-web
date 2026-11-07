@@ -1,0 +1,33 @@
+---
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import Heading from "../../../../components/heading/heading.astro";
+import {FlexGap} from "../../../../enums/flex.ts";
+import Text from "../../../../components/text/text.astro";
+import {FontSize, TextAlign} from "../../../../enums/text.ts";
+---
+
+<FlexColumn gap={FlexGap.SMALL_16}>
+    <Heading level={2} text="Naše principy" textAlignMobile={TextAlign.CENTER}/>
+    <FlexColumn gap={FlexGap.TINY_8}>
+        <Heading level={3} text="Nezávislost a nestrannost"/>
+        <Text fontSize={FontSize.M_24}>
+            Jsme občanskou a studentskou platformou, která není vázána na žádnou politickou
+            stranu ani hnutí. Naše aktivity neslouží k podpoře konkrétních politických subjektů, kandidátů či jejich
+            zájmů.
+        </Text>
+    </FlexColumn>
+    <FlexColumn gap={FlexGap.TINY_8}>
+        <Heading level={3} text="Pluralita a otevřenost"/>
+        <Text fontSize={FontSize.M_24}>
+            Spojujeme studenty a organizace napříč názorovým spektrem. Respektujeme různost politických přesvědčení a
+            společně hájíme demokratické principy, svobodu projevu a právo veřejnosti na nezávislé informace.
+        </Text>
+    </FlexColumn>
+    <FlexColumn gap={FlexGap.TINY_8}>
+        <Heading level={3} text="Občanská odpovědnost"/>
+        <Text fontSize={FontSize.M_24}>
+            Věříme, že studenti mají být aktivní součástí veřejného života. Naším cílem je vést věcnou diskusi,
+            podporovat občanskou angažovanost a vytvářet prostor pro pokojné vyjádření názorů.
+        </Text>
+    </FlexColumn>
+</FlexColumn>

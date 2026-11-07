@@ -1,5 +1,6 @@
 ---
 import {Image as ImageAstro} from 'astro:assets';
+import styles from "./image.module.scss";
 
 interface Props {
     image: ImageMetadata
@@ -14,5 +15,6 @@ const {image, alt, width, height} = Astro.props;
 <ImageAstro src={image}
             alt={alt}
             width={width}
-            height={height}
+            height={height} 
+            class={styles.image}
 />

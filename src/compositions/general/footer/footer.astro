@@ -3,15 +3,15 @@ import styles from "./footer.module.scss";
 import {AlignItems} from "../../../enums/flex.ts";
 import FlexItem from "../../../components/flex/flex-item.astro";
 import Link from "../../../components/link/link.astro";
-import {FontSize} from "../../../enums/text.ts";
+import {FontSize, TextAlign} from "../../../enums/text.ts";
 import Text from "../../../components/text/text.astro";
 ---
 
 <footer class={styles.footer}>
     <FlexItem alignItems={AlignItems.CENTER} fullWidth={true}>
-        <Text fontSize={FontSize.SBASE_12}>
-            Vytvořil
-            <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> v roce 2026
+        <Text fontSize={FontSize.SBASE_12} textAlignMobile={TextAlign.CENTER}>
+            Vytvořili
+            <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> a Linda Jindrová v roce 2026
         </Text>
     </FlexItem>
 </footer>

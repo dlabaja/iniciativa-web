@@ -1,5 +1,17 @@
+@mixin align-classes($prefix: "") {
+  &.#{$prefix}align-center {
+    text-align: center;
+  }
+  &.#{$prefix}align-start {
+    text-align: start;
+  }
+  &.#{$prefix}align-end {
+    text-align: end;
+  }
+}
+
 .text {
-  margin: 0;
+  @include align-classes()
 }
 
 .font-size-xxl {
@@ -36,4 +48,10 @@
 
 .font-size-sbase {
   font-size: $fontSizeSBASE;
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .text {
+    @include align-classes("mobile-")
+  }
 }

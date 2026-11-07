@@ -1,3 +1,21 @@
+@mixin align-classes($prefix: "") {
+  &.#{$prefix}align-center {
+    text-align: center;
+  }
+  &.#{$prefix}align-start {
+    text-align: start;
+  }
+  &.#{$prefix}align-end {
+    text-align: end;
+  }
+}
+
 .heading {
-  margin: 0;
+  @include align-classes()
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .heading {
+    @include align-classes("mobile-")
+  }
 }

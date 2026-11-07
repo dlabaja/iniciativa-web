@@ -9,10 +9,14 @@ import FlexRow from "../../../components/flex/flex-row.astro";
 <header class={styles.header}>
     <nav class={styles.nav}>
         <FlexRow gap={FlexGap.LARGE_32} mobileGap={FlexGap.TINY_8} responsive={true}>
-            <HeaderLink route={Route.Home} text="Domů"/>
-            <HeaderLink route={Route.Posts} text="Novinky"/>
-            <HeaderLink route={Route.Calendar} text="Kalendář"/>
-            <HeaderLink route={Route.Contact} text="Kontakt"/>
+            <FlexRow gap={FlexGap.LARGE_32}>
+                <HeaderLink route={Route.Home} text="<LOGO>"/>
+                <HeaderLink route={Route.Posts} text="Novinky"/>
+            </FlexRow>
+            <FlexRow gap={FlexGap.LARGE_32}>
+                <HeaderLink route={Route.Calendar} text="Kalendář"/>
+                <HeaderLink route={Route.Contact} text="Kontakt"/>
+            </FlexRow>
         </FlexRow>
     </nav>
 </header>

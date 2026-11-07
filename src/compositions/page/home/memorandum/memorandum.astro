@@ -1,0 +1,21 @@
+---
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import Heading from "../../../../components/heading/heading.astro";
+import {FlexGap} from "../../../../enums/flex.ts";
+import Text from "../../../../components/text/text.astro";
+import {FontSize, TextAlign} from "../../../../enums/text.ts";
+---
+
+<FlexColumn gap={FlexGap.SMALL_16}>
+    <Heading level={2} text="Memorandum na podporu veřejnoprávních médií"/>
+    <Text fontSize={FontSize.M_24}>
+        Spojili jsme síly několika studentských iniciativ a organizací, kterým není lhostejná budoucnost veřejnoprávních
+        médií v České republice. Vytváříme společnou platformu pro spolupráci, koordinaci aktivit a otevřenou veřejnou
+        diskusi.
+    </Text>
+    <Text fontSize={FontSize.M_24}>
+        Naším společným cílem je ochrana nezávislosti veřejnoprávních médií jako jednoho z důležitých pilířů
+        demokratické společnosti. Jsme přesvědčeni, že Česká televize a Český rozhlas musí mít podmínky pro svobodné,
+        profesionální a nestranné plnění své veřejné služby, bez nepřiměřených politických či ekonomických tlaků.
+    </Text>
+</FlexColumn>

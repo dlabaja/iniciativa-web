@@ -1,0 +1,45 @@
+---
+import FlexColumn from "../../../../components/flex/flex-column.astro";
+import Heading from "../../../../components/heading/heading.astro";
+import {FlexGap} from "../../../../enums/flex.ts";
+import Text from "../../../../components/text/text.astro";
+import {FontSize} from "../../../../enums/text.ts";
+import List from "../../../../components/list/list.astro";
+import {ListType} from "../../../../enums/list.ts";
+import Li from "../../../../components/list/li.astro";
+---
+
+<FlexColumn gap={FlexGap.SMALL_16}>
+    <Heading level={2} text="Naše společné cíle"/>
+    <List type={ListType.UNORDERED}>
+        <FlexColumn gap={FlexGap.SMALL_16}>
+            <Li>
+                <Text fontSize={FontSize.M_24}>
+                    Podporovat nezávislost veřejnoprávních médií a jejich ochranu před politickými tlaky.
+                </Text>
+            </Li>
+            <Li>
+                <Text fontSize={FontSize.M_24}>
+                    Prosazovat transparentní a stabilní podmínky financování, které umožní médiím plnit jejich veřejnoprávní
+                    poslání.
+                </Text>
+            </Li>
+            <Li>
+                <Text fontSize={FontSize.M_24}>
+                    Propojovat studentské iniciativy a organizace a koordinovat jejich společné aktivity.
+                </Text>
+            </Li>
+            <Li>
+                <Text fontSize={FontSize.M_24}>
+                    Pořádat veřejná shromáždění, diskuse a osvětové akce zaměřené na význam svobodných médií.
+                </Text>
+            </Li>
+            <Li>
+                <Text fontSize={FontSize.M_24}>
+                    Podporovat mediální gramotnost a kritické myšlení a přispívat k informované veřejné debatě.
+                </Text>
+            </Li>
+        </FlexColumn>
+    </List>
+
+</FlexColumn>

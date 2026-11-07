@@ -1,0 +1,9 @@
+.container {
+  margin: $offset * 10 0;
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .container {
+    margin: $offset * 4 0;
+  }
+}
