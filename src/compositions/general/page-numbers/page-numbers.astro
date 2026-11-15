@@ -1,7 +1,9 @@
 ---
 import { FlexRow } from "../../../components/flex/flex-row";
 import { Link } from "../../../components/link/link";
+import { Text } from "../../../components/text/text";
 import {FlexGap} from "../../../enums/flex.ts";
+import {FontSize} from "../../../enums/text.ts";
 
 interface Props {
     count: number
@@ -15,7 +17,9 @@ const {count, pageLink} = Astro.props;
     {Array.from({length: count}).map((_, num) => {
         const i = num + 1;
         return <Link route={pageLink(i)}>
-            {i}
+            <Text fontSize={FontSize.M_24}>
+                {i}
+            </Text>
         </Link>
     })}
 </FlexRow>

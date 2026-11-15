@@ -2,6 +2,9 @@ import {FlexRow} from "../../flex/flex-row.tsx";
 import {FlexGap} from "../../../enums/flex.ts";
 import {Button} from "../../button/button.tsx";
 import styles from "./text-box.module.scss"
+import {ButtonType} from "../../../enums/button-type.ts";
+import {Text} from "../../text/text.tsx";
+import {FontSize} from "../../../enums/text.ts";
 
 interface Props {
     name: string
@@ -22,7 +25,6 @@ export function TextBox(props: Props) {
             type={"text"}
         />
         <Button
-            text={buttonText}
             onClick={() => {
                 const inputElement = document.getElementById(name) as HTMLInputElement;
                 if (!inputElement || !inputElement.value) {
@@ -32,6 +34,11 @@ export function TextBox(props: Props) {
                 onButtonClick(inputElement.value);
                 inputElement.value = "";
             }}
-        />
+            type={ButtonType.NORMAL}
+        >
+            <Text fontSize={FontSize.XS_16}>
+                {buttonText}
+            </Text>
+        </Button>
     </FlexRow>
 }

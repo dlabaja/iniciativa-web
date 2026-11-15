@@ -14,7 +14,7 @@ export interface IFlexProps {
 }
 
 export interface IFlexLayoutProps extends IFlexProps {
-    gap: FlexGap
+    gap?: FlexGap
     mobileGap?: FlexGap
     responsive?: boolean
     wrap?: boolean

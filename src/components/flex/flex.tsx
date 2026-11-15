@@ -2,7 +2,6 @@ import styles from "./flex.module.scss"
 import {IFlexLayoutProps} from "./flex-props.ts";
 import {AlignItems, Element, FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {cn} from "../../utils/style-utils.ts";
-import {JSX} from "preact";
 
 interface Props extends IFlexLayoutProps {
     isRow: boolean

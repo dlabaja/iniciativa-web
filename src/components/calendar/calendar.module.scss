@@ -1,7 +1,28 @@
 .day {
-  width: 30px;
+  width: 50px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
   
   &.grayed {
     color: darkgray;
-  } 
+  }
+  
+  &.day-border {
+    border-left: 1px solid $aluminium;
+  }
+}
+
+.week {
+  border-top: 1px solid $aluminium;
+}
+
+.headerText {
+  width: 250px;
+}
+
+.container {
+  border: 1px solid $aluminium;
+  padding-top: 10px;
 }

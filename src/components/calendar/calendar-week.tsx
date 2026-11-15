@@ -2,11 +2,12 @@ import {FlexRow} from '../flex/flex-row.tsx';
 import {CalendarDay} from './calendar-day.tsx';
 import {FlexGap, JustifyContent} from "../../enums/flex.ts";
 import {CollectionEntry} from "astro:content";
-import {addDays, differenceInDays, getMonth, isAfter, isBefore, isSameDay} from "date-fns";
+import {addDays, getMonth, isAfter, isBefore, isSameDay} from "date-fns";
+import styles from "./calendar.module.scss"
 
 interface Props {
     weekStart: Date
-    currentMonth: number 
+    currentMonth: number
     events: CollectionEntry<"events">[]
     onEventClick: (event: CollectionEntry<"events">[]) => void
 }
@@ -14,16 +15,18 @@ interface Props {
 export function CalendarWeek(props: Props) {
     const {weekStart, currentMonth, events, onEventClick} = props;
 
-    return <FlexRow gap={FlexGap.SMALLEST_4} justifyContent={JustifyContent.SPACE_BETWEEN} fullWidth>
-        {Array.from({length: 7})
-            .map((_, i) => {
-                const date = addDays(weekStart, i);
-                
-                const grayed = getMonth(date) !== currentMonth
-                const dayEvents = events.filter(x => 
-                    isSameDay(date, x.data.start) || (isAfter(date, x.data.start) && isBefore(date, x.data.end)))
-                
-                return <CalendarDay date={date} grayed={grayed} events={dayEvents} onEventClick={onEventClick}/>;
-            })}
-    </FlexRow>
+    return <div class={styles.week}>
+        <FlexRow gap={FlexGap.SMALLEST_4} justifyContent={JustifyContent.SPACE_BETWEEN} fullWidth>
+            {Array.from({length: 7})
+                .map((_, i) => {
+                    const date = addDays(weekStart, i);
+
+                    const grayed = getMonth(date) !== currentMonth
+                    const dayEvents = events.filter(x =>
+                        isSameDay(date, x.data.start) || (isAfter(date, x.data.start) && isBefore(date, x.data.end)))
+
+                    return <CalendarDay date={date} grayed={grayed} events={dayEvents} onEventClick={onEventClick}/>;
+                })}
+        </FlexRow>
+    </div>
 }

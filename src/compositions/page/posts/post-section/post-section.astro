@@ -6,6 +6,7 @@ import {PostsService} from "../../../../services/posts-service";
 import Post from "../post/post.astro";
 import {FlexColumn} from "../../../../components/flex/flex-column";
 import {Link} from "../../../../components/link/link";
+import styles from "./post-section.module.scss";
 
 interface Props {
     posts: CollectionEntry<"posts">[]
@@ -14,10 +15,13 @@ interface Props {
 const {posts} = Astro.props;
 ---
 
-<FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.FLEX_START}>
-    {posts.map(post =>
-            <Link route={getPostUrl(PostsService.getId(post.data.title))}>
-                <Post post={post}/>
-            </Link>
+<FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.FLEX_START} fullWidth={true}>
+    {posts.map((post, i) =>
+            <Fragment>
+                <Link route={getPostUrl(PostsService.getId(post.data.title))}>
+                    <Post post={post}/>
+                </Link>
+                <div class={styles.line}/>
+            </Fragment>
     )}
 </FlexColumn>

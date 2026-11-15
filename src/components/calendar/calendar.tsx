@@ -5,6 +5,7 @@ import {CalendarMonth} from './calendar-month.tsx';
 import {useState} from "preact/hooks";
 import {addMonths, startOfMonth} from "date-fns";
 import {CollectionEntry} from "astro:content";
+import styles from "./calendar.module.scss"
 
 interface Props {
     startDate: Date
@@ -20,9 +21,11 @@ export function Calendar(props: Props) {
         setDate(addMonths(date, monthCount))
     }
 
-    return <FlexColumn gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
-        <CalendarHeader date={date} monthCount={1} onDateChange={onDateChange}/>
-        <CalendarMonth startOfMonth={startOfMonth(date)} events={events} onEventClick={onEventClick}/>
-    </FlexColumn>
+    return <div class={styles.container}>
+        <FlexColumn alignItems={AlignItems.CENTER}>
+            <CalendarHeader date={date} monthCount={1} onDateChange={onDateChange}/>
+            <CalendarMonth startOfMonth={startOfMonth(date)} events={events} onEventClick={onEventClick}/>
+        </FlexColumn>
+    </div>
 }
 

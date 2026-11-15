@@ -1,11 +1,13 @@
 ---
 import {FlexColumn} from "../../../../components/flex/flex-column";
 import {FlexRow} from "../../../../components/flex/flex-row";
+import { Heading } from "../../../../components/heading/heading";
 import {Text} from "../../../../components/text/text";
-import {Element, FlexGap} from "../../../../enums/flex.ts";
+import {Element, FlexGap, JustifyContent} from "../../../../enums/flex.ts";
 import {FontSize, FontWeight} from "../../../../enums/text.ts";
 import {CollectionEntry, render} from "astro:content";
 import {format} from "date-fns";
+import styles from "./post.module.scss";
 
 interface Props {
     post: CollectionEntry<"posts">
@@ -16,16 +18,14 @@ const {title, author, date} = post.data;
 const {Content} = await render(post);
 ---
 
-<FlexRow gap={FlexGap.SMALLEST_4} element={Element.ARTICLE}>
+<FlexRow gap={FlexGap.SMALLEST_4} element={Element.ARTICLE} justifyContent={JustifyContent.FLEX_START}>
     <FlexColumn gap={FlexGap.SMALLEST_4}>
-        <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
-            {title}
-        </Text>
-        <Text fontSize={FontSize.BASE_14} fontWeight={FontWeight.SEMIBOLD}>
+        <Heading level={2} text={title}/>
+        <Text fontSize={FontSize.S_18} fontWeight={FontWeight.SEMIBOLD}>
             {author} | {format(date, "dd. MMMM yyyy")}
         </Text>
-        <Text fontSize={FontSize.BASE_14}>
+        <div class={styles.content}>
             <Content/>
-        </Text>
+        </div>
     </FlexColumn>
 </FlexRow>
