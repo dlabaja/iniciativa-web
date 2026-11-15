@@ -1,7 +1,7 @@
 body {
-  font-family: "Arial", serif;
-  line-height: $lineHeightBase;
+  font-family: "BebasNeue", sans-serif;
   font-weight: $fontWeightRegular;
+  line-height: $lineHeightBase;
   color: $default;
   background: $white;
   margin: 0;
@@ -12,15 +12,15 @@ p, h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: $fontSizeXXL;
+  font-size: $fontSizeXXXL;
 }
 
 h2 {
-  font-size: $fontSizeXL;
+  font-size: $fontSizeL;
 }
 
 h3 {
-  font-size: $fontSizeL;
+  font-size: $fontSizeM;
 }
 
 ul, ol {

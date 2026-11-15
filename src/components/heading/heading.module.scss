@@ -11,6 +11,8 @@
 }
 
 .heading {
+  font-family: "BebasNeue", sans-serif;
+  font-weight: $fontWeightSemibold;
   @include align-classes()
 }
 
