@@ -2,7 +2,7 @@ body {
   font-family: "BebasNeue", sans-serif;
   font-weight: $fontWeightRegular;
   line-height: $lineHeightBase;
-  color: $default;
+  color: $black;
   background: $white;
   margin: 0;
 }
@@ -16,11 +16,11 @@ h1 {
 }
 
 h2 {
-  font-size: $fontSizeL;
+  font-size: $fontSizeXL;
 }
 
 h3 {
-  font-size: $fontSizeM;
+  font-size: $fontSizeL;
 }
 
 ul, ol {

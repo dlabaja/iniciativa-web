@@ -4,6 +4,7 @@ import Footer from "../../compositions/general/footer/footer.astro";
 import styles from "./page-layout.module.scss"
 import Main from '../../compositions/general/main/main.astro';
 import {ServerInit} from "../../init/server-init.ts";
+import { Gap } from '../../components/gap/gap';
 
 interface Props {
     title?: string
@@ -28,6 +29,7 @@ ServerInit();
 <Header/>
 <Main>
     <slot/>
+    <Gap height={80}/>
 </Main>
 <Footer/>
 <script>

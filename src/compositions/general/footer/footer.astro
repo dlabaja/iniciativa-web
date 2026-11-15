@@ -1,17 +1,22 @@
 ---
 import styles from "./footer.module.scss";
-import {AlignItems} from "../../../enums/flex.ts";
+import {AlignItems, FlexGap} from "../../../enums/flex.ts";
 import {FontSize, TextAlign} from "../../../enums/text.ts";
 import { FlexItem } from "../../../components/flex/flex-item";
 import { Link } from "../../../components/link/link";
 import { Text } from "../../../components/text/text";
+import ContactForm from "../../contact-form/contact-form.astro";
+import { FlexColumn } from "../../../components/flex/flex-column";
 ---
 
-<footer class={styles.footer}>
-    <FlexItem alignItems={AlignItems.CENTER} fullWidth={true}>
-        <Text fontSize={FontSize.SBASE_12} textAlignMobile={TextAlign.CENTER}>
-            Vytvořili
-            <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> a Linda Jindrová v roce 2026
-        </Text>
-    </FlexItem>
-</footer>
+<div class={styles.footer}>
+    <FlexColumn gap={FlexGap.MEDIUM_24} alignItems={AlignItems.CENTER} fullWidth={true}>
+        <ContactForm/>
+        <FlexItem alignItems={AlignItems.CENTER} fullWidth={true}>
+            <Text fontSize={FontSize.SBASE_12} textAlignMobile={TextAlign.CENTER}>
+                Vytvořili
+                <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> a Linda Jindrová v roce 2026
+            </Text>
+        </FlexItem>
+    </FlexColumn>
+</div>

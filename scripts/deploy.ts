@@ -8,7 +8,7 @@ import * as path from 'node:path';
 const projectRoot = '/home/dlabaja/WebstormProjects/iniciativa-web';
 const distDir = path.join(projectRoot, 'dist');
 const distPublicDir = path.join(projectRoot, 'dist-deploy');
-const remoteRepo = 'git@github.com:dlabaja/dlabaja.github.io.git';
+const remoteRepo = 'https://github.com/dlabaja/dlabaja.github.io.git';
 
 function runCommand(command: string, cwd: string = projectRoot) {
     console.log(`\n▶ Spouštím: ${command}`);
@@ -54,9 +54,9 @@ try {
     } catch {
         const timestamp = new Date().toISOString();
         runCommand(`git commit -m "Deploy webu: ${timestamp}"`, distPublicDir);
-        runCommand(`git push ${remoteRepo} main`, distPublicDir); // Případně změňte 'main' na 'master' podle vaší větve
-        console.log('\n✨ Hotovo! Web byl úspěšně nasazen.');
     }
+    runCommand(`git push ${remoteRepo} main`, distPublicDir); // Případně změňte 'main' na 'master' podle vaší větve
+    console.log('\n✨ Hotovo! Web byl úspěšně nasazen.');
 
 } catch (error: any) {
     console.error('\n❌ Chyba při deployi:', error.message);

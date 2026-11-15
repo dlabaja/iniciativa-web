@@ -1,4 +1,7 @@
 .footer {
   display: flex;
   height: $footerHeight;
+  max-width: $contentWidth;
+  margin: auto;
+  padding: 0 $offset * 2;
 }

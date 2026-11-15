@@ -1,6 +1,6 @@
 ---
 import {Route} from "../../../router/route.ts";
-import {FontSize} from "../../../enums/text.ts";
+import {FontSize, FontWeight} from "../../../enums/text.ts";
 import { Link } from "../../../components/link/link";
 import { Text } from "../../../components/text/text";
 
@@ -13,7 +13,7 @@ const {route, text} = Astro.props;
 ---
 
 <Link route={route}>
-    <Text fontSize={FontSize.M_24}>
+    <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
         {text}
     </Text>
 </Link>
