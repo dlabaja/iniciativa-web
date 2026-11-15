@@ -31,5 +31,6 @@ export enum Element {
     ARTICLE = "article",
     MAIN = "main",
     HEADER = "header",
-    FOOTER = "footer"
+    FOOTER = "footer",
+    ADDRESS = "address"
 }

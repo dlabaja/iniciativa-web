@@ -1,4 +1,4 @@
-import {FontSize, FontWeight, TextAlign} from "../../enums/text.ts";
+import {FontSize, FontWeight, LineHeight, TextAlign} from "../../enums/text.ts";
 import styles from "./text.module.scss"
 import {cn} from "../../utils/style-utils.ts";
 import {CSSProperties, ReactNode} from "preact/compat";
@@ -8,12 +8,13 @@ interface Props {
     fontWeight?: FontWeight
     textAlign?: TextAlign
     textAlignMobile?: TextAlign
-    children: ReactNode
+    lineHeight?: LineHeight
     style?: CSSProperties
+    children: ReactNode
 }
 
 export function Text(props: Props) {
-    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style} = props;
+    const {fontWeight, fontSize, textAlign, children, textAlignMobile, style, lineHeight} = props;
 
     const getFontSize = (fontSize: FontSize) => {
         switch (fontSize) {
@@ -58,7 +59,7 @@ export function Text(props: Props) {
             textAlign && getTextAlign(textAlign, false),
             textAlignMobile && getTextAlign(textAlignMobile, true)
         )}
-        style={{fontWeight: fontWeight, ...style}}>
+        style={{fontWeight: fontWeight, lineHeight: lineHeight ?? LineHeight.NORMAL, ...style}}>
         {children}
     </p>
 }

@@ -10,7 +10,16 @@
   }
   
   &.day-border {
-    border-left: 1px solid $aluminium;
+    border-right: 1px solid $aluminium;
+  }
+  
+  .day-button {
+    font-family: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
   }
 }
 
@@ -20,9 +29,9 @@
 
 .headerText {
   width: 250px;
+  padding: 15px 0;
 }
 
 .container {
   border: 1px solid $aluminium;
-  padding-top: 10px;
 }

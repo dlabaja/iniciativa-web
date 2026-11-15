@@ -7,5 +7,5 @@ export function rem(num: number) {
 }
 
 export function cn(...classes: (string|undefined|false)[]) {
-    return classes.join(" ")
+    return classes.filter(x => x).join(" ")
 }

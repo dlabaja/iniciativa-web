@@ -1,6 +1,10 @@
 import {TextBox} from "../../components/input/text-box/text-box.tsx";
-import {FlexItem} from "../../components/flex/flex-item.tsx";
 import {px} from "../../utils/style-utils.ts";
+import {Button} from "../../components/button/button.tsx";
+import {FlexRow} from "../../components/flex/flex-row.tsx";
+import {ButtonType} from "../../enums/button-type.ts";
+import {FontSize, LineHeight} from "../../enums/text.ts";
+import {Text} from "../../components/text/text.tsx";
 
 export function ContactTextBox() {
     const sendMessage = (message: string) => {
@@ -12,17 +16,27 @@ export function ContactTextBox() {
         });
     }
 
-    return <FlexItem style={{maxWidth: px(400)}} fullWidth>
+    return <FlexRow style={{maxWidth: px(400)}} fullWidth>
         <TextBox
             name="contact-form"
-            buttonText="Odeslat"
             placeholder="Tvůj email/instagram/fax?"
-            onButtonClick={(val) => {
-                if (!val) {
-                    return;
-                }
-                sendMessage(val)
-            }}
         />
-    </FlexItem>
+        <Button
+            onClick={() => {
+                const inputElement = document.getElementById("contact-form") as HTMLInputElement;
+                if (!inputElement || !inputElement.value) {
+                    return
+                }
+                sendMessage(inputElement.value)
+                inputElement.value = "";
+            }}
+            type={ButtonType.NORMAL}
+        >
+            <div style={{padding: "0 8px"}}>
+                <Text fontSize={FontSize.S_18} lineHeight={LineHeight.SMALL}>
+                    Odeslat
+                </Text>
+            </div>
+        </Button>
+    </FlexRow>
 }

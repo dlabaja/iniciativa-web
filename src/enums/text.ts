@@ -20,3 +20,8 @@ export enum TextAlign {
     CENTER = "center",
     END = "end"
 }
+
+export enum LineHeight {
+    SMALL = 1,
+    NORMAL = 1.2
+}

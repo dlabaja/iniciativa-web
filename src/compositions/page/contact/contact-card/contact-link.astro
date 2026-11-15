@@ -1,20 +1,27 @@
 ---
+import { FlexRow } from "../../../../components/flex/flex-row";
 import { Link } from "../../../../components/link/link";
 import { Text } from "../../../../components/text/text";
 import {FontSize} from "../../../../enums/text.ts";
+import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
+import {IconType} from "../../../../enums/iconType.ts";
+import Icon from "../../../../components/icon/icon.astro";
 
 interface Props {
+    icon: IconType
     url: string
+    name?: string
     mail?: boolean
 }
 
-const {url, mail} = Astro.props;
+const {url, mail, icon, name} = Astro.props;
 ---
 
-<address>
+<FlexRow gap={FlexGap.TINY_8} alignItems={AlignItems.CENTER}>
+    <Icon icon={icon} width={20}/>
     <Link route={url} mail={mail}>
-        <Text fontSize={FontSize.XS_16}>
-            {url}
+        <Text fontSize={FontSize.S_18}>
+            {name ?? url}
         </Text>
     </Link>
-</address>
+</FlexRow>

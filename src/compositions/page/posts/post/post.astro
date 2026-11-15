@@ -18,8 +18,8 @@ const {title, author, date} = post.data;
 const {Content} = await render(post);
 ---
 
-<FlexRow gap={FlexGap.SMALLEST_4} element={Element.ARTICLE} justifyContent={JustifyContent.FLEX_START}>
-    <FlexColumn gap={FlexGap.SMALLEST_4}>
+<FlexRow gap={FlexGap.SMALL_16} element={Element.ARTICLE} justifyContent={JustifyContent.FLEX_START}>
+    <FlexColumn gap={FlexGap.SMALL_16}>
         <Heading level={2} text={title}/>
         <Text fontSize={FontSize.S_18} fontWeight={FontWeight.SEMIBOLD}>
             {author} | {format(date, "dd. MMMM yyyy")}

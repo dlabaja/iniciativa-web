@@ -22,7 +22,7 @@ export function CalendarHeader(props: Props) {
         alignItems={AlignItems.CENTER}
     >
         <Button onClick={() => onDateChange(-monthCount)} type={ButtonType.TRANSPARENT}>
-            <Text fontSize={FontSize.XL_40} fontWeight={FontWeight.SEMIBOLD} style={{paddingBottom: px(6)}}>
+            <Text fontSize={FontSize.XL_40} fontWeight={FontWeight.SEMIBOLD}>
                 ←
             </Text>
         </Button>
@@ -35,7 +35,7 @@ export function CalendarHeader(props: Props) {
             </Text>
         </div>
         <Button onClick={() => onDateChange(monthCount)} type={ButtonType.TRANSPARENT}>
-            <Text fontSize={FontSize.XXL_48} fontWeight={FontWeight.SEMIBOLD} style={{paddingBottom: px(6)}}>
+            <Text fontSize={FontSize.XXL_48} fontWeight={FontWeight.SEMIBOLD}>
                 →
             </Text>
         </Button>
