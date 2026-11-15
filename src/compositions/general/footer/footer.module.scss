@@ -5,3 +5,9 @@
   margin: auto;
   padding: 0 $offset * 2;
 }
+
+@media (max-width: $mediaQueryMobile) {
+  .footer {
+    height: $footerMobileHeight;
+  }
+}

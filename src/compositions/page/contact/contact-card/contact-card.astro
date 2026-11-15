@@ -1,16 +1,16 @@
 ---
-import {FlexGap, JustifyContent} from "../../../../enums/flex.ts";
+import {AlignItems, FlexGap, JustifyContent} from "../../../../enums/flex.ts";
 import ContactLink from "./contact-link.astro";
 import {Organization} from "../../../../enums/organization.ts";
 import Logo from "../../../../components/logo/logo.astro";
 import styles from "./contact-card.module.scss"
-import { FlexColumn } from "../../../../components/flex/flex-column";
-import { FlexRow } from "../../../../components/flex/flex-row";
-import { Heading } from "../../../../components/heading/heading";
+import {FlexColumn} from "../../../../components/flex/flex-column";
+import {FlexRow} from "../../../../components/flex/flex-row";
+import {Heading} from "../../../../components/heading/heading";
 import {IconType} from "../../../../enums/iconType.ts";
 
 interface Props {
-    organization: Organization 
+    organization: Organization
     instagram?: string
     instagramName?: string
     facebook?: string
@@ -21,8 +21,14 @@ interface Props {
 const {organization, facebook, email, instagram, facebookName, instagramName} = Astro.props;
 ---
 
-<FlexRow gap={FlexGap.TINY_8} justifyContent={JustifyContent.SPACE_BETWEEN} fullWidth={true} responsive={true}>
-    <FlexColumn gap={FlexGap.SMALL_16}>
+<FlexRow
+        gap={FlexGap.TINY_8}
+        justifyContent={JustifyContent.SPACE_BETWEEN}
+        mobileAlignItems={AlignItems.CENTER}
+        fullWidth={true}
+        responsive={true}
+>
+    <FlexColumn gap={FlexGap.SMALL_16} style={{alignSelf: "flex-start"}}>
         <Heading level={2} text={organization}/>
         {instagram &&
                 <ContactLink url={instagram} name={instagramName} icon={IconType.INSTAGRAM}/>}

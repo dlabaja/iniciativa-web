@@ -8,12 +8,12 @@ import { FlexRow } from "../../../components/flex/flex-row";
 
 <header class={styles.header}>
     <nav class={styles.nav}>
-        <FlexRow gap={FlexGap.LARGE_32} mobileGap={FlexGap.TINY_8} responsive={true}>
-            <FlexRow gap={FlexGap.LARGE_32}>
+        <FlexRow gap={FlexGap.LARGE_32} mobileGap={FlexGap.TINY_8} responsive={true} >
+            <FlexRow gap={FlexGap.LARGE_32} fullWidth={true}>
                 <HeaderLink route={Route.Home} text="Domů"/>
                 <HeaderLink route={Route.Posts} text="Novinky"/>
             </FlexRow>
-            <FlexRow gap={FlexGap.LARGE_32}>
+            <FlexRow gap={FlexGap.LARGE_32} fullWidth={true}>
                 <HeaderLink route={Route.Calendar} text="Kalendář"/>
                 <HeaderLink route={Route.Contact} text="Kontakt"/>
             </FlexRow>

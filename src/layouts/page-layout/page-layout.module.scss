@@ -10,24 +10,3 @@ body {
 * {
   text-box: trim-end cap alphabetic;
 }
-
-p, h1, h2, h3, h4, h5, h6 {
-  margin: 0;
-}
-
-h1 {
-  font-size: $fontSizeXXXL;
-}
-
-h2 {
-  font-size: $fontSizeXL;
-}
-
-h3 {
-  font-size: $fontSizeL;
-}
-
-ul, ol {
-  margin: 0;
-  padding: 0;
-}
