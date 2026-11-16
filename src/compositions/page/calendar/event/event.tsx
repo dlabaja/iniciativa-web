@@ -6,6 +6,7 @@ import {FlexGap} from "../../../../enums/flex.ts";
 import {Link} from "../../../../components/link/link.tsx";
 import {format, isEqual} from "date-fns";
 import {Heading} from "../../../../components/heading/heading.tsx";
+import styles from "./event.module.scss";
 
 interface Props {
     event: CollectionEntry<"events">
@@ -22,17 +23,17 @@ export function Event(props: Props) {
         ? formatDate(event.data.start)
         : `${formatDate(event.data.start)} - ${formatDate(event.data.end)}`
 
-    return <FlexColumn>
+    return <FlexColumn gap={FlexGap.SMALL_16}>
         <Heading level={2} text={`${event.data.title} | ${event.data.author}`}/>
-        <Text fontSize={FontSize.S_18} fontWeight={FontWeight.SEMIBOLD}>
+        <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
             {dateStr}
         </Text>
         <Link route={event.data.locationUrl}>
-            <Text fontSize={FontSize.XS_16} fontWeight={FontWeight.SEMIBOLD}>
+            <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
                 {event.data.location}
             </Text>
         </Link>
         {event.rendered &&
-            <div dangerouslySetInnerHTML={{__html: event.rendered.html}} />}
+            <div dangerouslySetInnerHTML={{__html: event.rendered.html}} class={styles.content} />}
     </FlexColumn>
 }

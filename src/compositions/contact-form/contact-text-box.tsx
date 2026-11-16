@@ -5,6 +5,7 @@ import {FlexRow} from "../../components/flex/flex-row.tsx";
 import {ButtonType} from "../../enums/button-type.ts";
 import {FontSize, LineHeight} from "../../enums/text.ts";
 import {Text} from "../../components/text/text.tsx";
+import {FlexGap} from "../../enums/flex.ts";
 
 export function ContactTextBox() {
     const sendMessage = (message: string) => {
@@ -16,7 +17,7 @@ export function ContactTextBox() {
         });
     }
 
-    return <FlexRow style={{maxWidth: px(400)}} fullWidth>
+    return <FlexRow gap={FlexGap.TINY_8} style={{maxWidth: px(400)}} fullWidth>
         <TextBox
             name="contact-form"
             placeholder="Tvůj email/instagram/fax?"

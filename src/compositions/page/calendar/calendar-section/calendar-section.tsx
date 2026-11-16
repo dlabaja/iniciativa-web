@@ -16,15 +16,17 @@ export function CalendarSection(props: ICalendarSectionProps) {
 
     return <FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER}>
         <Heading text={"Kalendář"} level={1}/>
-        <Calendar
-            startDate={new Date()}
-            events={events}
-            onEventClick={(e) => {
-                setDisplayedEvents(e);
-            }}/>
-        {displayedEvents &&
-            <FlexColumn gap={FlexGap.SMALL_16}>
-                {displayedEvents.map(x => <Event event={x}/>)}
-            </FlexColumn>}
+        <FlexColumn gap={FlexGap.LARGE_32}>
+            <Calendar
+                startDate={new Date()}
+                events={events}
+                onEventClick={(e) => {
+                    setDisplayedEvents(e);
+                }}/>
+            {displayedEvents &&
+                <FlexColumn gap={FlexGap.LARGE_32} style={{alignSelf: "flex-start"}}>
+                    {displayedEvents.map(x => <Event event={x}/>)}
+                </FlexColumn>}
+        </FlexColumn>
     </FlexColumn>
 }
