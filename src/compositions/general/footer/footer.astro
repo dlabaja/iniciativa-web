@@ -7,6 +7,7 @@ import { Link } from "../../../components/link/link";
 import { Text } from "../../../components/text/text";
 import ContactForm from "../../contact-form/contact-form.astro";
 import { FlexColumn } from "../../../components/flex/flex-column";
+import { Gap } from "../../../components/gap/gap";
 ---
 
 <div class={styles.footer}>
@@ -18,5 +19,6 @@ import { FlexColumn } from "../../../components/flex/flex-column";
                 <Link route={"https://github.com/dlabaja"}>Jan Dlabaja</Link> a Linda Jindrová v roce 2026
             </Text>
         </FlexItem>
+        <Gap height={10}/>
     </FlexColumn>
 </div>

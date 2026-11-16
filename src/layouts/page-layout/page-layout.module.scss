@@ -5,8 +5,46 @@ body {
   color: $black;
   background: $white;
   margin: 0;
+  position: relative;
 }
 
 * {
   text-box: trim-end cap alphabetic;
+}
+
+.people-aside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  background-repeat: repeat-y;
+  background-size: 100px auto;
+  
+  &.left {
+    left: 0;
+  }
+  
+  &.right {
+    right: 0;
+  }
+}
+
+@media (min-width: $mediaQueryBiggerDesktop) {
+  .people-aside {
+    width: 200px;
+    background-size: 200px auto;
+  }
+}
+
+@media (min-width: $mediaQueryBigDesktop) {
+  .people-aside {
+    width: 300px;
+    background-size: 300px auto;
+  }
+}
+
+@media (max-width: $mediaQueryMobile) {
+  .people-aside {
+    width: 0;
+  }
 }

@@ -4,7 +4,11 @@ import Footer from "../../compositions/general/footer/footer.astro";
 import styles from "./page-layout.module.scss"
 import Main from '../../compositions/general/main/main.astro';
 import {ServerInit} from "../../init/server-init.ts";
-import { Gap } from '../../components/gap/gap';
+import {Gap} from '../../components/gap/gap';
+import background from "../../assets/background.png";
+import left from "../../assets/people-left.png";
+import right from "../../assets/people-right.png";
+import Image from "../../components/image/image.astro";
 
 interface Props {
     title?: string
@@ -25,13 +29,24 @@ ServerInit();
     <meta name="viewport" content="width=device-width"/>
     <title>{fullTitle}</title>
 </head>
-<body class={styles.body}>
+<body
+        class={styles.body}
+        style={{backgroundImage: `url(${background.src})`}}
+>
 <Header/>
 <Main>
     <slot/>
     <Gap height={80}/>
 </Main>
 <Footer/>
+<div 
+        class:list={[styles.peopleAside, styles.left]}
+        style={{backgroundImage: `url(${left.src})`}}
+/>
+<div
+        class:list={[styles.peopleAside, styles.right]}
+        style={{backgroundImage: `url(${right.src})`}}
+/>
 <script>
     import {ClientInit} from "../../init/client-init.ts";
 

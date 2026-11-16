@@ -3,11 +3,12 @@
   height: $footerHeight;
   max-width: $contentWidth;
   margin: auto;
-  padding: 0 $offset * 2;
+  padding: 0 110px;
 }
 
 @media (max-width: $mediaQueryMobile) {
   .footer {
     height: $footerMobileHeight;
+    padding: 0 $offset * 2;
   }
 }
