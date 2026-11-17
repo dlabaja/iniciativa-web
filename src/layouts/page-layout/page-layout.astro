@@ -5,9 +5,9 @@ import styles from "./page-layout.module.scss"
 import Main from '../../compositions/general/main/main.astro';
 import {ServerInit} from "../../init/server-init.ts";
 import {Gap} from '../../components/gap/gap';
-import background from "../../assets/background.webp";
-import left from "../../assets/people-left.webp";
-import right from "../../assets/people-right.webp";
+import background from "../../../public/background.webp";
+import left from "../../../public/people-left.webp";
+import right from "../../../public/people-right.webp";
 
 interface Props {
     title?: string
@@ -34,24 +34,15 @@ ServerInit();
     <link rel="preload" as="image" href={right.src} />
     <link rel="preload" as="image" href={background.src} />
 </head>
-<body
-        class={styles.body}
-        style={{backgroundImage: `url(${background.src})`}}
->
+<body class={styles.body}>
 <Header/>
 <Main>
     <slot/>
     <Gap height={80}/>
 </Main>
 <Footer/>
-<div 
-        class:list={[styles.peopleAside, styles.left]}
-        style={{backgroundImage: `url(${left.src})`}}
-/>
-<div
-        class:list={[styles.peopleAside, styles.right]}
-        style={{backgroundImage: `url(${right.src})`}}
-/>
+<div class:list={[styles.peopleAside, styles.left]}/>
+<div class:list={[styles.peopleAside, styles.right]}/>
 <script>
     import {ClientInit} from "../../init/client-init.ts";
 
