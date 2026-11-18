@@ -12,6 +12,8 @@
   left: 0;
   top: 0;
   height: 100%;
+  mix-blend-mode: multiply; // nejlepší věc, propustí tmavé barvy z backgroundu
+  opacity: 90%;
 }
 
 .content {
