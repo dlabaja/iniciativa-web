@@ -5,9 +5,6 @@ import styles from "./page-layout.module.scss"
 import Main from '../../compositions/general/main/main.astro';
 import {ServerInit} from "../../init/server-init.ts";
 import {Gap} from '../../components/gap/gap';
-import background from "../../../public/background.webp";
-import left from "../../../public/people-left.webp";
-import right from "../../../public/people-right.webp";
 
 interface Props {
     title?: string
@@ -29,10 +26,6 @@ ServerInit();
     <link rel="manifest" href="/site.webmanifest">
     <meta name="viewport" content="width=device-width"/>
     <title>{fullTitle}</title>
-
-    <link rel="preload" as="image" href={left.src} />
-    <link rel="preload" as="image" href={right.src} />
-    <link rel="preload" as="image" href={background.src} />
 </head>
 <body class={styles.body}>
 <Header/>

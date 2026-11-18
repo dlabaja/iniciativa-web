@@ -5,7 +5,7 @@ body {
   color: $black;
   margin: 0;
   position: relative;
-  background: url("/public/background.webp");
+  background: url("/layout/background.webp");
 }
 
 * {
@@ -22,12 +22,12 @@ body {
   
   &.left {
     left: 0;
-    background-image: url("/public/people-left.webp");
+    background-image: url("/layout/people-left.webp");
   }
   
   &.right {
     right: 0;
-    background-image: url("/public/people-right.webp");
+    background-image: url("/layout/people-right.webp");
   }
 }
 
