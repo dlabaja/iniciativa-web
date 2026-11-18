@@ -1,0 +1,31 @@
+---
+import { Heading } from "../components/heading/heading"
+import { Text } from "../components/text/text"
+import PageLayout from "../layouts/page-layout/page-layout.astro"
+import {FontSize} from "../enums/text.ts";
+import { FlexColumn } from "../components/flex/flex-column";
+import {FlexGap} from "../enums/flex.ts";
+import { FlexRow } from "../components/flex/flex-row";
+---
+
+<PageLayout description="">
+    <FlexColumn gap={FlexGap.SMALL_16}>
+        <Heading level={1} text="Vyber datum a čas:"/>
+        <input type="datetime-local" id="dt" style="height: 32px">
+        <FlexRow gap={FlexGap.TINY_8}>
+            <Text fontSize={FontSize.M_24}>
+                Výsledek (ISO formát):
+            </Text>
+            <p id="out" style="font-size: 24px; font-weight: 600"/>
+        </FlexRow>
+    </FlexColumn>
+    
+
+    <script>
+        document.getElementById('dt')!.addEventListener('change', (e) => {
+            // @ts-ignore
+            document.getElementById('out')!.innerText = new Date(e.target!.value).toISOString();
+        });
+        document.getElementById('out')!.innerText = new Date().toISOString();
+    </script>
+</PageLayout>
