@@ -6,6 +6,6 @@ import { CalendarSection } from "../compositions/page/calendar/calendar-section/
 const events = await getCollection("events");
 ---
 
-<PageLayout>
+<PageLayout title="Kalendář">
 	<CalendarSection events={events} client:load/>
 </PageLayout>

@@ -6,6 +6,6 @@ import {getCollection} from "astro:content";
 const allPosts = await getCollection("posts");
 ---
 
-<PageLayout>
+<PageLayout title="Příspěvky">
     <PostPage page={1} allPosts={allPosts}/>
 </PageLayout>
