@@ -26,7 +26,7 @@ try {
     if (fs.existsSync(distPublicDir)) {
         const entries = fs.readdirSync(distPublicDir, { withFileTypes: true });
         for (const entry of entries) {
-            if (entry.name === '.git') continue; // Necháme .git na pokoji
+            if (entry.name === '.git' || entry.name == "CNAME") continue; // Necháme .git na pokoji
 
             const fullPath = path.join(distPublicDir, entry.name);
             fs.rmSync(fullPath, { recursive: true, force: true });
