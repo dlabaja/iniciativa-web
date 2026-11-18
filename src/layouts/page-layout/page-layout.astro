@@ -8,10 +8,11 @@ import {Gap} from '../../components/gap/gap';
 
 interface Props {
     title?: string
+    fullWidth?: boolean
 }
 
-const {title} = Astro.props;
-const defaultTitle = "Olomoucké iniciativy";
+const {title, fullWidth} = Astro.props;
+const defaultTitle = "Forum olomouckých iniciativ";
 const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
 
 ServerInit();
@@ -29,7 +30,7 @@ ServerInit();
 </head>
 <body class={styles.body}>
 <Header/>
-<Main>
+<Main fullWidth={fullWidth}>
     <slot/>
     <Gap height={80}/>
 </Main>

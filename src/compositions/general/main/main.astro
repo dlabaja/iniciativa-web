@@ -1,7 +1,13 @@
 ---
 import styles from "./main.module.scss"
+
+interface Props {
+    fullWidth?: boolean
+}
+
+const {fullWidth} = Astro.props;
 ---
 
-<main class={styles.main}>
+<main class:list={[styles.main, fullWidth && styles.fullWidth]}>
     <slot/>
 </main>

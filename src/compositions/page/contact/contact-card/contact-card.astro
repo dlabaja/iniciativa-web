@@ -8,6 +8,8 @@ import {FlexColumn} from "../../../../components/flex/flex-column";
 import {FlexRow} from "../../../../components/flex/flex-row";
 import {Heading} from "../../../../components/heading/heading";
 import {IconType} from "../../../../enums/iconType.ts";
+import Image from "../../../../components/image/image.astro";
+import {px} from "../../../../utils/style-utils.ts";
 
 interface Props {
     logo: LogoType
@@ -17,28 +19,39 @@ interface Props {
     facebook?: string
     facebookName?: string
     email?: string
+    background: ImageMetadata
 }
 
-const {logo, name, facebook, email, instagram, facebookName, instagramName} = Astro.props;
+const {logo, name, facebook, email,
+    instagram, facebookName, instagramName, background} = Astro.props;
 ---
 
-<FlexRow
-        gap={FlexGap.TINY_8}
-        justifyContent={JustifyContent.SPACE_BETWEEN}
-        mobileAlignItems={AlignItems.CENTER}
-        fullWidth={true}
-        responsive={true}
->
-    <FlexColumn gap={FlexGap.SMALL_16} style={{alignSelf: "flex-start"}}>
-        <Heading level={2} text={name}/>
-        {instagram &&
-                <ContactLink url={instagram} name={instagramName} icon={IconType.INSTAGRAM}/>}
-        {facebook &&
-                <ContactLink url={facebook} name={facebookName} icon={IconType.FACEBOOK}/>}
-        {email &&
-                <ContactLink url={email} icon={IconType.MAIL} mail/>}
-    </FlexColumn>
-    <div class={styles.logo}>
-        <Logo logo={logo}/>
+<div class={styles.container}>
+    <div class={styles.background}>
+        <Image image={background}
+               alt=""
+               style={{objectFit: "fill"}}
+        />
     </div>
-</FlexRow>
+    <div class={styles.content}>
+        <FlexRow
+                gap={FlexGap.TINY_8}
+                justifyContent={JustifyContent.SPACE_BETWEEN}
+                mobileAlignItems={AlignItems.CENTER}
+                responsive={true}
+        >
+            <FlexColumn gap={FlexGap.SMALL_16}>
+                <Heading level={2} text={name}/>
+                {instagram &&
+                        <ContactLink url={instagram} name={instagramName} icon={IconType.INSTAGRAM}/>}
+                {facebook &&
+                        <ContactLink url={facebook} name={facebookName} icon={IconType.FACEBOOK}/>}
+                {email &&
+                        <ContactLink url={email} icon={IconType.MAIL} mail/>}
+            </FlexColumn>
+            <div class={styles.logo}>
+                <Logo logo={logo}/>
+            </div>
+        </FlexRow>
+    </div>
+</div>

@@ -2,10 +2,11 @@
 import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
 import ContactCard from '../contact-card/contact-card.astro';
 import {LogoType} from "../../../../enums/logo-type.ts";
-import ContactForm from '../../../contact-form/contact-form.astro';
-import { Gap } from '../../../../components/gap/gap';
 import { FlexColumn } from "../../../../components/flex/flex-column";
 import { Heading } from "../../../../components/heading/heading";
+import bg1 from "../../../../assets/contact/barva_1.png"
+import bg2 from "../../../../assets/contact/barva_2.png"
+import bg3 from "../../../../assets/contact/barva_3.png"
 
 interface Props {
 }
@@ -15,7 +16,7 @@ const {} = Astro.props;
 
 <FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER}>
     <Heading level={1} text="Kontakt"/>
-    <FlexColumn gap={FlexGap.BIG_48} mobileGap={FlexGap.EXTRA_BIG_64}>
+    <FlexColumn gap={FlexGap.SMALL_16} mobileGap={FlexGap.EXTRA_BIG_64} fullWidth={true}>
         <ContactCard
                 logo={LogoType.IOLS_TEXT}
                 name="Iniciativa olomouckých studentů"
@@ -24,18 +25,21 @@ const {} = Astro.props;
                 facebook="https://www.facebook.com/iniciativa_ols/"
                 facebookName="@iniciativa_ols"
                 email="iniciativaols@gmail.com"
+                background={bg1}
         />
         <ContactCard
                 logo={LogoType.SUPZM}
                 name="Studenti UP za média"
                 instagram="https://www.instagram.com/studenti_up_za_media"
                 instagramName="@studenti_up_za_media"
+                background={bg2}
         />
         <ContactCard
                 logo={LogoType.SZK}
                 name="Stojíme za kulturou Olomouc"
                 instagram="https://www.instagram.com/stojimezakulturou_olomouc"
                 instagramName="@stojimezakulturou_olomouc"
+                background={bg3}
         />
     </FlexColumn>
 </FlexColumn>

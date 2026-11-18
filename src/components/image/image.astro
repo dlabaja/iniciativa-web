@@ -1,15 +1,17 @@
 ---
 import {Image as ImageAstro} from 'astro:assets';
 import styles from "./image.module.scss";
+import {CSSProperties} from "preact/compat";
 
 interface Props {
     image: ImageMetadata
     alt: string
     width?: number
     height?: number
+    style?: astroHTML.JSX.CSSProperties
 }
 
-const {image, alt, width, height} = Astro.props;
+const {image, alt, width, height, style} = Astro.props;
 ---
 
 <ImageAstro src={image}
@@ -17,4 +19,5 @@ const {image, alt, width, height} = Astro.props;
             width={width}
             height={height}
             class={styles.image}
+            style={style}
 />

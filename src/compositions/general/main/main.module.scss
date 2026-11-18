@@ -5,6 +5,12 @@
   padding: 0 110px;
 }
 
+.fullWidth {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
 @media (max-width: $mediaQueryMobile) {
   .main {
     padding: 0 $offset * 2;
