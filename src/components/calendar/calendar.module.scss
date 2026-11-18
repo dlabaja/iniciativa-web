@@ -26,6 +26,10 @@
   .day-background-selected {
     background-color: rgba($red, 65%);
   }
+
+  .day-background-more-events {
+    background-color: rgba($orange, 65%);
+  }
   
   .day-button {
     font-family: inherit;
@@ -45,6 +49,10 @@
 
   .day-button:hover + .day-background-selected {
     background-color: rgba($red, 85%);
+  }
+
+  .day-button:hover + .day-background-more-events {
+    background-color: rgba($orange, 85%);
   }
 }
 

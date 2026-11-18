@@ -56,6 +56,7 @@ function CalendarDayButton(props: Props) {
     const hash = (events[0]?.data.title.length || 0) + events[0].data.start.getDate();
     const bg = backgrounds[hash % backgrounds.length];
     const isRed = selectedEvent && events.includes(selectedEvent)
+    const isOrange = isRed && events.length > 1
 
     return <>
         <button
@@ -65,7 +66,7 @@ function CalendarDayButton(props: Props) {
             <CalendarDayContent {...props}/>
         </button>
         <div
-            className={cn(styles.dayBackground, isRed && styles.dayBackgroundSelected)}
+            className={cn(styles.dayBackground, isRed && styles.dayBackgroundSelected, isOrange && styles.dayBackgroundMoreEvents)}
             style={{maskImage: `url(${bg.src})`}}
         />
     </>
