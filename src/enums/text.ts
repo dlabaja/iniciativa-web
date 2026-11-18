@@ -25,3 +25,8 @@ export enum LineHeight {
     SMALL = 1,
     NORMAL = 1.2
 }
+
+export enum TextColor {
+    DEFAULT,
+    WHITE
+}

@@ -1,4 +1,4 @@
-import {TextAlign} from "../../enums/text.ts";
+import {TextAlign, TextColor} from "../../enums/text.ts";
 import styles from "./heading.module.scss"
 import {cn} from "../../utils/style-utils.ts";
 
@@ -7,10 +7,11 @@ interface Props {
     level: 1 | 2 | 3 | 4 | 5 | 6
     textAlign?: TextAlign
     textAlignMobile?: TextAlign
+    textColor?: TextColor
 }
 
 export function Heading(props: Props) {
-    const {textAlign, text, level, textAlignMobile} = props;
+    const {textAlign, text, level, textAlignMobile, textColor} = props;
     const Tag: any = `h${level}`;
 
     const getTextAlign = (textAlign: TextAlign, isMobile: boolean) => {
@@ -26,11 +27,21 @@ export function Heading(props: Props) {
         }
     }
 
+    const getTextColor = (color: TextColor) => {
+        switch (color) {
+            case TextColor.DEFAULT:
+                return styles.colorDefault;
+            case TextColor.WHITE:
+                return styles.colorWhite;
+        }
+    }
+
     return <Tag
         className={cn(
             styles.heading,
             textAlign && getTextAlign(textAlign, false),
-            textAlignMobile && getTextAlign(textAlignMobile, true)
+            textAlignMobile && getTextAlign(textAlignMobile, true),
+            getTextColor(textColor ?? TextColor.DEFAULT)
         )}
         style={{
             textAlign: textAlign

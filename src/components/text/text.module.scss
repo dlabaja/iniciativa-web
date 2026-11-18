@@ -54,6 +54,14 @@ p {
   font-size: $fontSizeSBASE;
 }
 
+.color-default {
+  color: unset; // nastavuje body
+}
+
+.color-white {
+  color: $white;
+}
+
 @media (max-width: $mediaQueryMobile) {
   .text {
     @include align-classes("mobile-")
