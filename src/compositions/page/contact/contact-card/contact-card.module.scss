@@ -18,7 +18,7 @@
   max-width: 800px;
   z-index: 1;
   width: 100%;
-  padding: 80px $offset * 14;
+  padding: 60px $offset * 14;
 }
 
 .logo {
@@ -26,9 +26,43 @@
   height: 200px;
 }
 
-@media (max-width: $mediaQueryMobile) {
+.content-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+// desktop
+@media (min-width: 670px) {
+  .content-mobile {
+    display: none;
+  }
+}
+
+// mobil
+@media (max-width: 669px) {
+  .content-desktop {
+    display: none;
+  }
+
+  .logo {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .content {
+    padding: 40px $offset * 14 80px $offset * 14;
+  }
+}
+
+@media (min-width: $mediaQueryMediumDesktop) {
   .logo {
     width: 300px;
     height: 300px;
+  }
+
+  .content {
+    padding: 40px $offset * 14;
   }
 }

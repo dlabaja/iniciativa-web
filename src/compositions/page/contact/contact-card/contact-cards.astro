@@ -1,0 +1,26 @@
+---
+import {FlexGap} from "../../../../enums/flex.ts";
+import {IconType} from "../../../../enums/iconType.ts";
+import ContactLink from "./contact-link.astro";
+import {FlexColumn} from "../../../../components/flex/flex-column.tsx";
+
+interface Props {
+    instagram?: string
+    instagramName?: string
+    facebook?: string
+    facebookName?: string
+    email?: string
+}
+
+const {facebook, email,
+    instagram, facebookName, instagramName} = Astro.props;
+---
+
+<FlexColumn gap={FlexGap.MEDIUM_24}>
+    {instagram &&
+            <ContactLink url={instagram} name={instagramName} icon={IconType.INSTAGRAM}/>}
+    {facebook &&
+            <ContactLink url={facebook} name={facebookName} icon={IconType.FACEBOOK}/>}
+    {email &&
+            <ContactLink url={email} icon={IconType.MAIL} mail/>}
+</FlexColumn>
