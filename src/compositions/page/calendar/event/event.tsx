@@ -24,15 +24,20 @@ export function Event(props: Props) {
         : `${formatDate(event.data.start)} - ${formatDate(event.data.end)}`
 
     return <FlexColumn gap={FlexGap.SMALL_16}>
-        <Heading level={2} text={`${event.data.title} | ${event.data.author}`}/>
-        <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
-            {dateStr}
-        </Text>
-        <Link route={event.data.locationUrl}>
+        <Heading level={2} text={`${event.data.title}`}/>
+        <FlexColumn gap={FlexGap.TINY_8}>
             <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
-                {event.data.location}
+                {dateStr}
             </Text>
-        </Link>
+            <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
+                pořádá {event.data.author}
+            </Text>
+            <Link route={event.data.locationUrl}>
+                <Text fontSize={FontSize.M_24} fontWeight={FontWeight.SEMIBOLD}>
+                    {event.data.location}
+                </Text>
+            </Link>
+        </FlexColumn>
         {event.rendered &&
             <div dangerouslySetInnerHTML={{__html: event.rendered.html}} class={styles.content} />}
     </FlexColumn>
