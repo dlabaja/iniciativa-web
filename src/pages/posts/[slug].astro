@@ -31,7 +31,12 @@ const {post, page} = Astro.props;
 const allPosts = await getCollection("posts");
 ---
 
-<PageLayout title={post ? post.data.title : "Příspěvky"}>
+<PageLayout 
+        title={post ? post.data.title : "Příspěvky"} 
+        description={post 
+            ? `Příspěvek od ${post.data.title} s názvem ${post.data.title}`
+            : "Příspěvky od organizací z Fóra olomouckých iniciativ"
+        }>
     {post &&
             <Post post={post}/>}
     {page &&

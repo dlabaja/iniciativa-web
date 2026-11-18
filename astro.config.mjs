@@ -25,6 +25,6 @@ export default defineConfig({
     markdown: {
         rehypePlugins: [rehypeSanitize],
     },
-    site: 'https://dlabaja.github.io',
+    site: 'https://www.forum-olomouckych-iniciativ.cz',
     integrations: [preact()],
 });

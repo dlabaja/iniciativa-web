@@ -6,6 +6,6 @@ import {getCollection} from "astro:content";
 const allPosts = await getCollection("posts");
 ---
 
-<PageLayout title="Příspěvky">
+<PageLayout title="Příspěvky" description="Příspěvky od organizací zapojených do Fóra olomouckých iniciativ">
     <PostPage page={1} allPosts={allPosts}/>
 </PageLayout>

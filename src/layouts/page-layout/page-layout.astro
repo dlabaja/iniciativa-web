@@ -8,10 +8,11 @@ import {Gap} from '../../components/gap/gap';
 
 interface Props {
     title?: string
+    description: string
     fullWidth?: boolean
 }
 
-const {title, fullWidth} = Astro.props;
+const {title, fullWidth, description} = Astro.props;
 const defaultTitle = "Forum olomouckých iniciativ";
 const fullTitle = title ? `${title} | ${defaultTitle}` : defaultTitle;
 
@@ -26,6 +27,7 @@ ServerInit();
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="viewport" content="width=device-width"/>
+    <meta name="description" content={description} />
     <title>{fullTitle}</title>
 </head>
 <body class={styles.body}>
