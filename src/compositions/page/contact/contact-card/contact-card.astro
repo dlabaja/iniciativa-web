@@ -1,7 +1,7 @@
 ---
 import {AlignItems, FlexGap, JustifyContent} from "../../../../enums/flex.ts";
 import ContactLink from "./contact-link.astro";
-import {Organization} from "../../../../enums/organization.ts";
+import {LogoType} from "../../../../enums/logo-type.ts";
 import Logo from "../../../../components/logo/logo.astro";
 import styles from "./contact-card.module.scss"
 import {FlexColumn} from "../../../../components/flex/flex-column";
@@ -10,7 +10,8 @@ import {Heading} from "../../../../components/heading/heading";
 import {IconType} from "../../../../enums/iconType.ts";
 
 interface Props {
-    organization: Organization
+    logo: LogoType
+    name: string,
     instagram?: string
     instagramName?: string
     facebook?: string
@@ -18,7 +19,7 @@ interface Props {
     email?: string
 }
 
-const {organization, facebook, email, instagram, facebookName, instagramName} = Astro.props;
+const {logo, name, facebook, email, instagram, facebookName, instagramName} = Astro.props;
 ---
 
 <FlexRow
@@ -29,7 +30,7 @@ const {organization, facebook, email, instagram, facebookName, instagramName} = 
         responsive={true}
 >
     <FlexColumn gap={FlexGap.SMALL_16} style={{alignSelf: "flex-start"}}>
-        <Heading level={2} text={organization}/>
+        <Heading level={2} text={name}/>
         {instagram &&
                 <ContactLink url={instagram} name={instagramName} icon={IconType.INSTAGRAM}/>}
         {facebook &&
@@ -38,6 +39,6 @@ const {organization, facebook, email, instagram, facebookName, instagramName} = 
                 <ContactLink url={email} icon={IconType.MAIL} mail/>}
     </FlexColumn>
     <div class={styles.logo}>
-        <Logo organization={organization}/>
+        <Logo logo={logo}/>
     </div>
 </FlexRow>

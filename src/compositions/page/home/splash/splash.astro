@@ -1,6 +1,6 @@
 ---
 import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
-import {Organization} from "../../../../enums/organization.ts";
+import {LogoType} from "../../../../enums/logo-type.ts";
 import {TextAlign} from "../../../../enums/text.ts";
 import { FlexColumn } from "../../../../components/flex/flex-column";
 import { FlexRow } from "../../../../components/flex/flex-row";
@@ -11,8 +11,8 @@ import Logo from "../../../../components/logo/logo.astro";
 <FlexColumn gap={FlexGap.BIG_48} alignItems={AlignItems.CENTER}>
     <Heading level={1} text="SPOJUJEME SÍLY" textAlign={TextAlign.CENTER}/>
     <FlexRow gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER} responsive={true} wrap={true}>
-        <Logo organization={Organization.IOLS} height={150}/>
-        <Logo organization={Organization.SUPZM} height={150}/>
-        <Logo organization={Organization.SZK} height={150}/>
+        <Logo logo={LogoType.IOLS} height={150}/>
+        <Logo logo={LogoType.SUPZM} height={150}/>
+        <Logo logo={LogoType.SZK} height={150}/>
     </FlexRow>
 </FlexColumn>

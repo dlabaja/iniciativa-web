@@ -1,7 +1,7 @@
 ---
 import {AlignItems, FlexGap} from "../../../../enums/flex.ts";
 import ContactCard from '../contact-card/contact-card.astro';
-import {Organization} from "../../../../enums/organization.ts";
+import {LogoType} from "../../../../enums/logo-type.ts";
 import ContactForm from '../../../contact-form/contact-form.astro';
 import { Gap } from '../../../../components/gap/gap';
 import { FlexColumn } from "../../../../components/flex/flex-column";
@@ -17,7 +17,8 @@ const {} = Astro.props;
     <Heading level={1} text="Kontakt"/>
     <FlexColumn gap={FlexGap.BIG_48} mobileGap={FlexGap.EXTRA_BIG_64}>
         <ContactCard
-                organization={Organization.IOLS}
+                logo={LogoType.IOLS_TEXT}
+                name="Iniciativa olomouckých studentů"
                 instagram="https://www.instagram.com/iniciativa_ols/"
                 instagramName="@iniciativa_ols"
                 facebook="https://www.facebook.com/iniciativa_ols/"
@@ -25,12 +26,14 @@ const {} = Astro.props;
                 email="iniciativaols@gmail.com"
         />
         <ContactCard
-                organization={Organization.SUPZM}
+                logo={LogoType.SUPZM}
+                name="Studenti UP za média"
                 instagram="https://www.instagram.com/studenti_up_za_media"
                 instagramName="@studenti_up_za_media"
         />
         <ContactCard
-                organization={Organization.SZK}
+                logo={LogoType.SZK}
+                name="Stojíme za kulturou Olomouc"
                 instagram="https://www.instagram.com/stojimezakulturou_olomouc"
                 instagramName="@stojimezakulturou_olomouc"
         />
