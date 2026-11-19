@@ -1,5 +1,8 @@
 export enum IconType {
     INSTAGRAM,
     FACEBOOK,
-    MAIL
+    MAIL,
+    PERSON,
+    LOCATION,
+    TIME
 }

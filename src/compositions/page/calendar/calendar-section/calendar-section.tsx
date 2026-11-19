@@ -17,7 +17,7 @@ export function CalendarSection(props: ICalendarSectionProps) {
 
     return <FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER}>
         <Heading text={"Kalendář"} level={1}/>
-        <FlexColumn gap={FlexGap.LARGE_32}>
+        <FlexColumn gap={FlexGap.LARGE_32} alignItems={AlignItems.CENTER}>
             <Calendar
                 startDate={new Date()}
                 events={events}
