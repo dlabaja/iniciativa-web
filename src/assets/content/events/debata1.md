@@ -1,6 +1,6 @@
 ---
 title: Co a proč (ne)řešíme?
-start: 2026-12-02T16:00:00.000Z
+start: 2026-12-02T16:30:00.000Z
 end: 2026-12-02T17:30:00.000Z
 author: Iniciativa olomouckých studentů
 location: Skautský Institut v Olomouci
