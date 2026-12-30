@@ -9,7 +9,7 @@ import {FlexGap} from "../../enums/flex.ts";
 
 export function ContactTextBox() {
     const sendMessage = (message: string) => {
-        const webhookUrl = "https://discord.com/api/webhooks/1568610689310924920/WfUEdfOx0_WN4ecVE3B1esLyM2a3teskUbcozlJeJLq7Eq14dQ5QpyXnzpbHI0ZPoMbp";
+        const webhookUrl = import.meta.env.PUBLIC_WEBHOOK_URL;
         fetch(webhookUrl, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
